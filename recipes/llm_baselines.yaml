@@ -13,6 +13,7 @@ models:
     model_id: us.anthropic.claude-sonnet-5-5
     mode: batch
     max_tokens: 16
+    temperature: null      # this model rejects the temperature parameter; model default is used
     price_input: 3.00
     price_output: 15.00
     price_source: "ASSUMED, not read from the pricing page; verify on aws.amazon.com/bedrock/pricing"

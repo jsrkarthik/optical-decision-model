@@ -1,4 +1,4 @@
-"""LLM few-shot baselines on Amazon Bedrock (task 6.3, R4.1, R4.3, R6.5, R7.1).
+﻿"""LLM few-shot baselines on Amazon Bedrock (task 6.3, R4.1, R4.3, R6.5, R7.1).
 
 Usage:  python -m odm.baselines.llm all      (resumable; rerun to continue)
         python -m odm.baselines.llm prepare  (build prompts and cost estimate only)
@@ -219,9 +219,12 @@ RETRY = ("ThrottlingException", "ServiceUnavailableException", "ModelNotReadyExc
 def converse(client, model_id, prompt, max_tokens, temperature, tier=None):
     """One Converse call; returns (text, input_tokens, output_tokens, tier_used, seconds)."""
     from botocore.exceptions import ClientError, ParamValidationError
+    inference = {"maxTokens": max_tokens}
+    if temperature is not None:  # some models (e.g. Claude Sonnet 5.5) reject temperature
+        inference["temperature"] = temperature
     kwargs = dict(modelId=model_id, system=[{"text": SYSTEM}],
                   messages=[{"role": "user", "content": [{"text": prompt}]}],
-                  inferenceConfig={"maxTokens": max_tokens, "temperature": temperature})
+                  inferenceConfig=inference)
     tiers = [tier, None] if tier else [None]
     for t in tiers:
         call = dict(kwargs)
@@ -248,6 +251,11 @@ def converse(client, model_id, prompt, max_tokens, temperature, tier=None):
     raise RuntimeError("unreachable")
 
 
+def temp(cfg, m):
+    """Per-model temperature; a model entry with `temperature: null` sends none."""
+    return m["temperature"] if "temperature" in m else cfg["temperature"]
+
+
 def run_on_demand(cfg, name, records, spend, out_path, tier, log):
     m = cfg["models"][name]
     import boto3
@@ -260,7 +268,7 @@ def run_on_demand(cfg, name, records, spend, out_path, tier, log):
     suffix = " /no_think" if m.get("no_think") else ""
 
     def one(r):
-        return r, converse(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"], cfg["temperature"], tier)
+        return r, converse(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"], temp(cfg, m), tier)
 
     with out_path.open("a", encoding="utf-8") as f, ThreadPoolExecutor(m.get("concurrency", 4)) as pool:
         futures = [pool.submit(one, r) for r in todo]
@@ -305,8 +313,10 @@ def batch_submit(cfg, name, records, log):
     lines = []
     for r in records:
         body = {"anthropic_version": "bedrock-2023-05-31", "max_tokens": m["max_tokens"],
-                "temperature": cfg["temperature"], "system": SYSTEM,
+                "system": SYSTEM,
                 "messages": [{"role": "user", "content": [{"type": "text", "text": r["prompt"]}]}]}
+        if temp(cfg, m) is not None:
+            body["temperature"] = temp(cfg, m)
         lines.append(json.dumps({"recordId": r["rid"], "modelInput": body}, ensure_ascii=False))
     s3 = boto3.client("s3", region_name=cfg["region"])
     s3.put_object(Bucket=bucket, Key=key, Body=("\n".join(lines) + "\n").encode("utf-8"))
@@ -395,6 +405,7 @@ def evaluate(cfg):
             groups[(r["task"], r["unit"], r["split"])][1].append(p)
             correct_by_id[(r["task"], r["unit"], r["split"], r["sample_id"])] = (int(p >= 0.5) == r["y"], r)
         res = {"model_id": m["model_id"], "role": m["role"], "price_source": m["price_source"],
+               "temperature": temp(cfg, m) if temp(cfg, m) is not None else "model default (parameter not accepted)",
                "parsed_fraction": round(parsed_n / total_n, 4) if total_n else None,
                "missing_replies": missing, "tasks": {}}
         for task in ("T4_yang_validity", "T1_soft_failure"):
@@ -493,7 +504,7 @@ def main(argv=None):
         suffix = " /no_think" if m.get("no_think") else ""
         for r in smoke_ids:
             text, ti, to, tier, dt = converse(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"],
-                                              cfg["temperature"])
+                                              temp(cfg, m))
             spend.add(name, tier, ti, to)
             ok += parse(text) is not None
             rows.append({"rid": r["rid"], "text": text, "seconds": round(dt, 3)})
@@ -514,7 +525,7 @@ def main(argv=None):
         suffix = " /no_think" if m.get("no_think") else ""
         for r in lat_ids:
             _t, ti, to, tier, dt = converse(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"],
-                                            cfg["temperature"])
+                                            temp(cfg, m))
             spend.add(name, tier, ti, to)
             secs.append(dt)
         spend.save()
