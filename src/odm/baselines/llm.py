@@ -100,26 +100,38 @@ def few_shot(train, k, task, unit, seed=SEED):
     return sorted(pick, key=lambda s: _h(seed, "order", s.id))  # mixed order, no recency pattern
 
 
-def build_prompt(task, examples, target) -> str:
+def build_prefix(task, examples) -> str:
+    """Shared part of every prompt in a unit: task, format, solved examples."""
     parts = [TASK_TEXT[task], FORMAT, "", "Solved examples:"]
     for i, ex in enumerate(examples, 1):
         parts += ["", f"Example {i}:", render_prompt(ex) + " " + LETTERS[ex.answer_idx]]
-    parts += ["", "Now decide this case:", render_prompt(target)]
+    parts += ["", "Now decide this case:"]
     return "\n".join(parts)
+
+
+def build_prompt(task, examples, target) -> str:
+    """Full prompt = shared prefix + newline + the case. Identical text whether or
+    not the prefix is sent as a separately cached block."""
+    return build_prefix(task, examples) + "\n" + render_prompt(target)
 
 
 def prepare(cfg):
     RUN_DIR.mkdir(parents=True, exist_ok=True)
-    records, shots = [], {}
+    records, shots, prefixes = [], {}, {}
     for task, unit, train, evals in units():
         ex = few_shot(train, cfg["few_shot_per_class"], task, unit)
-        shots[f"{task}|{unit}"] = [s.id for s in ex]
+        key = f"{task}|{unit}"
+        shots[key] = [s.id for s in ex]
+        prefixes[key] = build_prefix(task, ex)
         for split, samples in evals:
             for s in samples:
                 rid = _h(task, unit, split, s.id)[:24]
+                case = render_prompt(s)
                 records.append({"rid": rid, "task": task, "unit": unit, "split": split, "sample_id": s.id,
                                 "original_id": s.meta.get("original_id"), "y": s.answer_idx,
-                                "prompt": build_prompt(task, ex, s)})
+                                "prefix_key": key, "case": case,
+                                "prompt": prefixes[key] + "\n" + case})
+    (RUN_DIR / "prefixes.json").write_text(json.dumps(prefixes, ensure_ascii=False), encoding="utf-8")
     with (RUN_DIR / "prompts.jsonl").open("w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -162,13 +174,23 @@ class Spend:
         self.path = RUN_DIR / "spend.json"
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
 
-    def add(self, model, tier, tokens_in, tokens_out):
+    def add(self, model, tier, tokens_in, tokens_out, cache_read=0, cache_write=0):
+        """tokens_in: uncached input tokens. standard_usd = same call at Standard
+        tier without discounts or caching (what a reader without them would pay)."""
         m = self.cfg["models"][model]
-        std = (tokens_in * m["price_input"] + tokens_out * m["price_output"]) / 1e6
-        paid = std * (m["discount"] if tier in ("flex", "batch") else 1.0)
+        pin, pout = m["price_input"], m["price_output"]
+        std = ((tokens_in + cache_read + cache_write) * pin + tokens_out * pout) / 1e6
+        paid = (tokens_in * pin + cache_read * pin * m.get("cache_read_factor", 1.0)
+                + cache_write * pin * m.get("cache_write_factor", 1.0) + tokens_out * pout) / 1e6
+        if tier in ("flex", "batch"):
+            paid *= m["discount"]
         d = self.data.setdefault(model, {"input_tokens": 0, "output_tokens": 0, "paid_usd": 0.0,
                                          "standard_usd": 0.0, "calls": 0, "tiers": {}})
+        d.setdefault("cache_read_tokens", 0)
+        d.setdefault("cache_write_tokens", 0)
         d["input_tokens"] += tokens_in
+        d["cache_read_tokens"] += cache_read
+        d["cache_write_tokens"] += cache_write
         d["output_tokens"] += tokens_out
         d["paid_usd"] += paid
         d["standard_usd"] += std
@@ -216,14 +238,27 @@ RETRY = ("ThrottlingException", "ServiceUnavailableException", "ModelNotReadyExc
          "InternalServerException", "ModelTimeoutException")
 
 
-def converse(client, model_id, prompt, max_tokens, temperature, tier=None):
-    """One Converse call; returns (text, input_tokens, output_tokens, tier_used, seconds)."""
+def converse(client, model_id, prompt, max_tokens, temperature, tier=None, cache_prefix=None):
+    """One Converse call; returns (text, input_tokens, output_tokens, tier_used, seconds).
+
+    With cache_prefix, the message is [prefix, cachePoint, prompt]: the model sees
+    prefix + prompt, and Bedrock bills the prefix as a cache read after the first call.
+    """
+    return converse_full(client, model_id, prompt, max_tokens, temperature, tier, cache_prefix)[:5]
+
+
+def converse_full(client, model_id, prompt, max_tokens, temperature, tier=None, cache_prefix=None):
+    """Like converse(), plus a 6th element {"read": n, "write": n} with cache tokens."""
     from botocore.exceptions import ClientError, ParamValidationError
     inference = {"maxTokens": max_tokens}
     if temperature is not None:  # some models (e.g. Claude Sonnet 5.5) reject temperature
         inference["temperature"] = temperature
+    if cache_prefix is not None:
+        content = [{"text": cache_prefix}, {"cachePoint": {"type": "default"}}, {"text": prompt}]
+    else:
+        content = [{"text": prompt}]
     kwargs = dict(modelId=model_id, system=[{"text": SYSTEM}],
-                  messages=[{"role": "user", "content": [{"text": prompt}]}],
+                  messages=[{"role": "user", "content": content}],
                   inferenceConfig=inference)
     tiers = [tier, None] if tier else [None]
     for t in tiers:
@@ -237,7 +272,9 @@ def converse(client, model_id, prompt, max_tokens, temperature, tier=None):
                 dt = time.perf_counter() - t0
                 text = "".join(c.get("text", "") for c in r["output"]["message"]["content"])
                 u = r.get("usage", {})
-                return text, u.get("inputTokens", 0), u.get("outputTokens", 0), t or "standard", dt
+                cache = {"read": u.get("cacheReadInputTokens", 0) or 0,
+                         "write": u.get("cacheWriteInputTokens", 0) or 0}
+                return (text, u.get("inputTokens", 0), u.get("outputTokens", 0), t or "standard", dt, cache)
             except ParamValidationError:
                 break  # this SDK does not know the tier parameter: fall back to standard
             except ClientError as e:
@@ -266,26 +303,55 @@ def run_on_demand(cfg, name, records, spend, out_path, tier, log):
             done = {json.loads(l)["rid"] for l in f if l.strip()}
     todo = [r for r in records if r["rid"] not in done]
     suffix = " /no_think" if m.get("no_think") else ""
+    cached = m["mode"] == "on_demand_cached"
+    prefixes = json.loads((RUN_DIR / "prefixes.json").read_text(encoding="utf-8")) if cached else {}
 
     def one(r):
-        return r, converse(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"], temp(cfg, m), tier)
+        if cached:  # identical text: prefix block + "\n" + case block
+            return r, converse_full(client, m["model_id"], "\n" + r["case"] + suffix, m["max_tokens"],
+                                    temp(cfg, m), tier, cache_prefix=prefixes[r["prefix_key"]])
+        return r, converse_full(client, m["model_id"], r["prompt"] + suffix, m["max_tokens"], temp(cfg, m), tier)
 
+    # Group by shared prefix so the cache stays warm; the first call of each group
+    # runs alone (writes the cache), the rest run in parallel.
+    groups = {}
+    for r in todo:
+        groups.setdefault(r.get("prefix_key", ""), []).append(r)
+    n_done = len(done)
     with out_path.open("a", encoding="utf-8") as f, ThreadPoolExecutor(m.get("concurrency", 4)) as pool:
-        futures = [pool.submit(one, r) for r in todo]
-        for i, fut in enumerate(as_completed(futures)):
-            r, (text, ti, to, tier_used, dt) = fut.result()
-            spend.add(name, tier_used, ti, to)
+        def record(r, res):
+            nonlocal n_done
+            text, ti, to, tier_used, dt, cache = res
+            spend.add(name, tier_used, ti, to, cache["read"], cache["write"])
             f.write(json.dumps({"rid": r["rid"], "text": text, "tier": tier_used, "seconds": round(dt, 3),
-                                "input_tokens": ti, "output_tokens": to}) + "\n")
-            if i % 50 == 0:
+                                "input_tokens": ti, "output_tokens": to, "cache_read": cache["read"],
+                                "cache_write": cache["write"]}) + "\n")
+            n_done += 1
+            if n_done % 50 == 0:
                 f.flush()
                 spend.save()
-                log(f"{name}: {len(done) + i + 1}/{len(records)} done, total spend ${spend.total():.2f}")
+                log(f"{name}: {n_done}/{len(records)} done, total spend ${spend.total():.2f}")
             if spend.total() > cfg["cost_cap_usd"]:
                 spend.save()
+                raise SystemExit(f"cost cap ${cfg['cost_cap_usd']} reached; stopped")
+
+        for key in sorted(groups):
+            batch = groups[key]
+            first, rest = batch[0], batch[1:]
+            record(*one(first))
+            futures = [pool.submit(one, r) for r in rest]
+            try:
+                for fut in as_completed(futures):
+                    record(*fut.result())
+            except SystemExit:
                 for other in futures:
                     other.cancel()
-                raise SystemExit(f"cost cap ${cfg['cost_cap_usd']} reached; stopped")
+                raise
+            f.flush()
+            if cached and rest and spend.data[name].get("cache_read_tokens", 0) == 0:
+                spend.save()
+                raise SystemExit(f"{name}: prompt caching is not taking effect (0 cache-read tokens after "
+                                 f"{len(batch)} calls); stopped before paying uncached prices")
     spend.save()
 
 
@@ -446,8 +512,11 @@ def evaluate(cfg):
         s = spend.get(name)
         if s:
             n = s["calls"] or 1
-            res["cost"] = {"paid_usd": round(s["paid_usd"], 4), "standard_usd": round(s["standard_usd"], 4),
-                           "tiers": s["tiers"], "input_tokens": s["input_tokens"],
+            res["cost"] = {"paid_usd": round(s["paid_usd"], 4),
+                           "standard_uncached_usd": round(s["standard_usd"], 4),
+                           "mode": m["mode"], "tiers": s["tiers"], "input_tokens": s["input_tokens"],
+                           "cache_read_tokens": s.get("cache_read_tokens", 0),
+                           "cache_write_tokens": s.get("cache_write_tokens", 0),
                            "output_tokens": s["output_tokens"],
                            "usd_per_1k_paid": round(s["paid_usd"] / n * 1000, 4),
                            "usd_per_1k_standard": round(s["standard_usd"] / n * 1000, 4)}
@@ -568,11 +637,22 @@ def main(argv=None):
             remaining = 1.0
         tok_in = full_est * ratio * remaining
         tok_out = len(records) * remaining * m["max_tokens"]
-        rate = m["discount"] if m["mode"] == "batch" or m.get("service_tier") else 1.0
+        if m["mode"] == "on_demand_cached":
+            # cases at full price, shared prefixes as cache reads, one cache write per unit
+            prefixes = json.loads((RUN_DIR / "prefixes.json").read_text(encoding="utf-8"))
+            case_tok = sum(len(r["case"]) for r in records) / CHARS_PER_TOKEN * ratio * remaining
+            pre_tok = sum(len(prefixes[r["prefix_key"]]) for r in records) / CHARS_PER_TOKEN * ratio * remaining
+            write_tok = sum(len(p) for p in prefixes.values()) / CHARS_PER_TOKEN * ratio
+            usd = (case_tok * m["price_input"] + pre_tok * m["price_input"] * m["cache_read_factor"]
+                   + write_tok * m["price_input"] * m["cache_write_factor"] + tok_out * m["price_output"]) / 1e6
+            # safety margin: if caching misses, cost rises toward the uncached figure
+            uncached = (tok_in * m["price_input"] + tok_out * m["price_output"]) / 1e6
+        else:
+            rate = m["discount"] if m["mode"] == "batch" or m.get("service_tier") else 1.0
+            usd = (tok_in * m["price_input"] + tok_out * m["price_output"]) / 1e6 * rate
+            uncached = usd / rate
         proj[name] = {"tokens_per_char_ratio": round(ratio, 3), "projected_input_tokens": int(tok_in),
-                      "projected_paid_usd": round((tok_in * m["price_input"] + tok_out * m["price_output"]) / 1e6
-                                                  * rate, 2),
-                      "note": "Qwen projection assumes Flex; if Flex is refused the cost doubles (small)"}
+                      "projected_paid_usd": round(usd, 2), "if_no_discount_or_cache_usd": round(uncached, 2)}
     projected_total = spend.total() + sum(p["projected_paid_usd"] for p in proj.values())
     (RUN_DIR / "projection.json").write_text(json.dumps({"spent_usd": round(spend.total(), 2), "models": proj,
                                                          "projected_total_usd": round(projected_total, 2),

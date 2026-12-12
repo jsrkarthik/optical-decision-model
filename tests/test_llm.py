@@ -66,6 +66,25 @@ def test_prompt_contains_examples_with_answers_and_ends_open():
     assert "state 99" in p and p.index("state 99") > p.index("Example 4")
 
 
+def test_cached_parts_join_to_the_full_prompt():
+    train = [mk(i, i % 2) for i in range(20)]
+    ex = llm.few_shot(train, 2, "T4_yang_validity", "fold_0")
+    target = mk(99, 1)
+    from odm.render import render_prompt
+    assert llm.build_prefix("T4_yang_validity", ex) + "\n" + render_prompt(target) == \
+        llm.build_prompt("T4_yang_validity", ex, target)
+
+
+def test_spend_counts_cache_reads_cheaply(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm, "RUN_DIR", tmp_path)
+    cfg = {"models": {"c": {"price_input": 3.0, "price_output": 15.0, "discount": 1.0,
+                            "cache_read_factor": 0.1, "cache_write_factor": 1.25}}}
+    s = llm.Spend(cfg)
+    paid = s.add("c", "standard", 100_000, 0, cache_read=900_000, cache_write=0)
+    assert paid == pytest.approx(0.3 + 0.27)
+    assert s.data["c"]["standard_usd"] == pytest.approx(3.0)   # uncached Standard equivalent
+
+
 def test_spend_discount_and_total(tmp_path, monkeypatch):
     monkeypatch.setattr(llm, "RUN_DIR", tmp_path)
     cfg = {"models": {"m": {"price_input": 3.0, "price_output": 15.0, "discount": 0.5}}}

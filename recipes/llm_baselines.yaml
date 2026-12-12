@@ -11,13 +11,18 @@ models:
   claude_sonnet_5_5:
     role: large
     model_id: us.anthropic.claude-sonnet-5-5
-    mode: batch
+    # Bedrock batch inference is not supported for this model (ValidationException),
+    # so: on-demand Standard tier with prompt caching of the shared few-shot prefix.
+    mode: on_demand_cached
     max_tokens: 16
     temperature: null      # this model rejects the temperature parameter; model default is used
     price_input: 3.00
     price_output: 15.00
+    cache_read_factor: 0.10   # ASSUMED (Anthropic's usual cache-read price); verify
+    cache_write_factor: 1.25  # ASSUMED (usual 5-minute cache-write price); verify
     price_source: "ASSUMED, not read from the pricing page; verify on aws.amazon.com/bedrock/pricing"
-    discount: 0.5          # Bedrock batch inference
+    discount: 1.0
+    concurrency: 3
   qwen3_32b:
     role: mid
     model_id: qwen.qwen3-32b-v1:0
