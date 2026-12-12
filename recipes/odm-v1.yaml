@@ -1,0 +1,31 @@
+# Binary-first recipe (v2). backbone.hf_id MUST be set after a license check;
+# the loader rejects the placeholder on purpose.
+name: odm-v1
+seed_list: [11, 22, 33]
+backbone:
+  hf_id: <set-after-license-check>
+  dtype: bfloat16
+tasks: [T4_yang_validity, T2_qot, T1_soft_failure]
+render:
+  summarizer_version: v1
+  answer_codes: {binary: [A, B]}
+lora:
+  rank: 16
+  alpha: 32
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  lr: 2.0e-4
+  epochs: 3
+  strength_candidates: [0.5, 0.75, 1.0, 1.25]
+calibration: {per_answer_type: true, fit_split: dev}
+gate: {margin_pp: 2.0, ci: 0.95}
+compute:
+  train_instance: ml.g5.2xlarge
+  use_spot: true
+  max_runtime_hours: 6
+  eval_cpu_instance: ml.c6i.4xlarge
+datasets:
+  - {id: soft_failure_mendeley, license_check: required}
+  - {id: hhi_qot, license_check: required}
+  - {id: hhi_olt_otdr, license_check: required}
+  - {id: yang_openroadm, license_check: required}
+  - {id: yang_tapi, license_check: required}

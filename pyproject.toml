@@ -1,0 +1,13 @@
+[project]
+name = "odm"
+version = "0.1.0"
+description = "Optical decision model study"
+requires-python = ">=3.11"
+dependencies = ["pyyaml==6.0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

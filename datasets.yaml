@@ -1,0 +1,82 @@
+# Datasets for the optical decision-model study.
+# kind: mendeley | git | manual
+# License fields are what the source page states; verify before any release.
+datasets:
+  - id: soft_failure_mendeley
+    task: T1_soft_failure   # binarized: failure vs no-failure
+    kind: mendeley
+    mendeley_id: y3pspy7j83
+    version: 1
+    page: https://data.mendeley.com/datasets/y3pspy7j83/1
+    license: CC BY 4.0 (as stated on the dataset page)
+    citation: "Ghosh, S. and Adhya, A., Optical network soft failure dataset, Mendeley Data, V1, 2025, doi:10.17632/y3pspy7j83.1"
+    manual_steps:
+      - Open the page URL in a browser and click "Download All".
+      - Put the zip in data/raw/soft_failure_mendeley/ and re-run ingest.
+
+  - id: yang_openroadm
+    task: T4_yang_validity
+    kind: git
+    repo: https://github.com/OpenROADM/OpenROADM_MSA_Public
+    license: check repository LICENSE file (recorded automatically)
+    manual_steps:
+      - git clone --depth 1 the repo into data/raw/yang_openroadm/ and re-run ingest.
+
+  - id: yang_tapi
+    task: T4_yang_validity
+    kind: git
+    repo: https://github.com/OpenNetworkingFoundation/TAPI
+    license: check repository LICENSE file (recorded automatically)
+    manual_steps:
+      - git clone --depth 1 the repo into data/raw/yang_tapi/ and re-run ingest.
+
+  - id: yang_ietf_deps
+    task: T4_yang_validity   # standard modules imported by OpenROADM
+    kind: http_files
+    page: https://github.com/YangModels/yang/tree/main/standard/ietf/RFC
+    base_url: https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC
+    files:
+      - ietf-inet-types@2013-07-15.yang
+      - ietf-yang-types@2013-07-15.yang
+      - ietf-netconf@2011-06-01.yang
+      - ietf-netconf-acm@2018-02-14.yang
+      - ietf-network@2018-02-26.yang
+      - ietf-network-topology@2018-02-26.yang
+      - iana-routing-types@2017-12-04.yang
+    license: Simplified BSD (IETF Trust Legal Provisions, stated in each module)
+    manual_steps:
+      - Download the listed files from the page URL into data/raw/yang_ietf_deps/ and re-run ingest.
+
+  - id: yang_iana_deps
+    task: T4_yang_validity   # OpenROADM pins iana-routing-types@2022-08-19
+    kind: http_files
+    page: https://www.iana.org/assignments/yang-parameters/yang-parameters.xhtml
+    base_url: https://www.iana.org/assignments/yang-parameters
+    files:
+      - iana-routing-types@2022-08-19.yang
+    license: Simplified BSD (IETF Trust Legal Provisions, stated in the module)
+    manual_steps:
+      - Download the listed file from the page URL into data/raw/yang_iana_deps/ and re-run ingest.
+
+  - id: hhi_qot
+    task: T2_qot_feasibility
+    kind: manual
+    page: https://www.hhi.fraunhofer.de/en/pn-software/qot-dataset-collection.html
+    portal: https://networkdata.hhi.fraunhofer.de/
+    license_page: https://www.hhi.fraunhofer.de/en/networkdata.html
+    license: NOT STATED on dataset page; read the licensing page before use
+    manual_steps:
+      - Open the portal, follow the QoT collection links, accept terms if asked.
+      - Download one or two scenarios (netCDF + datasheet).
+      - Save the licensing page text next to the files.
+      - Put files in data/raw/hhi_qot/ and re-run ingest.
+
+  - id: hhi_olt_otdr
+    task: T3_pon_fault   # optional, not in the first paper
+    kind: manual
+    optional: true
+    page: https://www.hhi.fraunhofer.de/en/pn-software/olt-otdr-dataset.html
+    license: NOT STATED on dataset page; confirm with HHI
+    manual_steps:
+      - Follow the download link on the dataset page (likely the HHI network data portal).
+      - Put the JSON folders (Berlin, Meiningen, Munich) in data/raw/hhi_olt_otdr/ and re-run ingest.

@@ -1,0 +1,51 @@
+module odm-test {
+  yang-version 1.1;
+  namespace "urn:odm:test";
+  prefix t;
+
+  revision 2024-01-01 {
+    description "Fixture for unit tests.";
+  }
+
+  identity port-kind;
+  identity copper { base port-kind; }
+  identity fiber { base port-kind; }
+  identity unrelated;
+  identity other-thing { base unrelated; }
+
+  container net {
+    list port {
+      key "name";
+      leaf name {
+        type string { length "1..16"; pattern '[a-z][a-z0-9\-]*'; }
+      }
+      leaf speed {
+        type uint16 { range "1..400"; }
+        mandatory true;
+      }
+      leaf admin {
+        type enumeration { enum up; enum down; }
+        default up;
+      }
+      leaf kind { type identityref { base port-kind; } }
+      leaf mtu { type int32 { range "576..9216"; } }
+      leaf description { type string; }
+      leaf enabled { type boolean; }
+    }
+    list link {
+      key "id";
+      leaf id { type uint32; }
+      leaf a-port {
+        type leafref { path "../../port/name"; }
+        mandatory true;
+      }
+      leaf min-speed {
+        type uint16;
+        must ". <= 100" { error-message "min-speed too high"; }
+      }
+      leaf mode {
+        type enumeration { enum fast; enum slow; }
+      }
+    }
+  }
+}

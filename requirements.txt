@@ -1,0 +1,6 @@
+# Core (ingest, recipes, manifests, metrics)
+pyyaml==6.0.4
+# Install the other groups only where needed:
+#   requirements-dev.txt    tests
+#   requirements-ml.txt     baselines, training, YANG validation
+#   requirements-infra.txt  AWS CDK

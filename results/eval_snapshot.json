@@ -1,0 +1,24 @@
+{
+ "created_utc": "2026-12-11T23:22:40+00:00",
+ "git_commit": "5abff89c0d71b751b028ac36ea916f916b435fa6",
+ "code_tree_sha256": "f3ca4a9122132f6ded47854ad413f977718ef6e63b311065de5eff2e01c40aae",
+ "python": "3.12.10",
+ "data": {
+  "data/benchmarks/t4_yang": {
+   "dev_calib.jsonl": "01a32cd7143c69700d17dec453afa44b8afed616d6e40bc886b54284245c7834",
+   "dev_select.jsonl": "c4bf41e8d27549cee5d54a703510377882d3d59a4132b3834b3e57c6dc8f8543",
+   "hand_labeled_TEMPLATE.json": "7e7b1a5f37682f9c674df1ce58f0526683024b95537afd0b935edb27f57adc79",
+   "robustness_test.jsonl": "81cc0cc3d09aa15daf058119267cedd7098ff89359df44350875fd37026f3626",
+   "stats.json": "985e6a09d535a4acb9b6c6647244c7aadc7e92f4099a3642a5b4a0c96185004f",
+   "test.jsonl": "b3e27bb6ad90f4158b9a171964d966430b455ef392d44202a45e0f97771e2cc3",
+   "train.jsonl": "1e9c730d65fa4a266c9bcbae71ce8c869a02d8bfdc1043c4a5e8bd1a178e3d61"
+  },
+  "data/benchmarks/t1_softfail": {
+   "dev_calib.jsonl": "0ae964c73039abd18e69a79ebd69a2a8a04c5252806d0397cf52d89da1250e49",
+   "dev_select.jsonl": "7e78776ea18d555188ad60c167c08ceb1f5bdd54455edbadd399f1cfa7f588ef",
+   "stats.json": "caf7e8085658205511a46dc12743442d5cef8324273058308d7ad11fd41e20e4",
+   "test.jsonl": "a540fa22b8d27e70fcdba33ef33e585eeed42173b5240a2f5f8ac3ac3861f597",
+   "train.jsonl": "43f93b75aefc5699b4afece20914044830c4f7741413615c2cd7216975414041"
+  }
+ }
+}

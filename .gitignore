@@ -1,0 +1,29 @@
+# Datasets and generated benchmarks: licenses unverified, never redistribute.
+# Rebuild with `python -m odm.ingest`, `python -m odm.yang.benchmark`, `python -m odm.softfail`.
+data/
+
+# AWS CDK outputs
+infra/cdk.out/
+infra/cdk-outputs.json
+cdk.context.json
+
+# Temporary helper scripts and their logs (project root only)
+/_*.py
+/_*.json
+/_*.txt
+/_*.done
+/quota_report.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Secrets and editor files
+.env
+*.pem
+.DS_Store
+Thumbs.db
