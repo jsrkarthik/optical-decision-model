@@ -93,9 +93,13 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--tm-share", type=float, default=0.25)
     ap.add_argument("--family-cap", type=int, default=300)
+    ap.add_argument("--folds", type=int, default=5, help="grouped k-fold by family; 0 = single split")
+    ap.add_argument("--stage", default="data/interim/yang_stage")
     a = ap.parse_args(argv)
     src, out = Path(a.src), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.folds:
+        return main_kfold(a, src, out)
 
     raw = load(src)
     by_family = defaultdict(list)
@@ -142,6 +146,72 @@ def main(argv=None):
     (out / "stats.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(json.dumps({"kept": len(kept), "splits": report["class_balance"],
                       "robustness_test": len(rob)}, indent=1))
+
+
+def balanced(raw, seed, tm_share, family_cap):
+    by_family = defaultdict(list)
+    for s in raw:
+        by_family[s.group_id].append(s)
+    kept = []
+    for fam in sorted(by_family):
+        kept += balance_family(by_family[fam], seed, tm_share, family_cap)
+    return kept
+
+
+def main_kfold(a, src: Path, out: Path):
+    """Grouped k-fold by module family: out/fold_<i>/{train,dev_select,dev_calib,test,robustness_test}.jsonl."""
+    import random
+    import shutil
+
+    from odm.split import kfold_splits
+
+    from .benchmark import SOURCES
+    from .library import load_data_model
+    from .robustness import inject
+
+    raw = load(src)
+    kept = balanced(raw, a.seed, a.tm_share, a.family_cap)
+    if len({s.group_id for s in kept}) < a.folds:
+        raise SystemExit(f"fewer families than folds ({a.folds})")
+    for old in out.glob("*.jsonl"):  # remove a previous single-split layout
+        old.unlink()
+    folds = kfold_splits(kept, k=a.folds, seed=a.seed)
+    dms = {name: load_data_model(dirs, f"{a.stage}/{name}")[0] for name, dirs in SOURCES.items()}
+
+    report = {"source": str(src), "seed": a.seed, "tm_share": a.tm_share, "family_cap": a.family_cap,
+              "folds": a.folds, "raw_samples": len(raw), "kept_samples": len(kept),
+              "kept_per_family": counts(kept, lambda s: s.group_id), "per_fold": []}
+    test_seen = Counter()
+    for i, splits in enumerate(folds):
+        d = out / f"fold_{i}"
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        for name, items in splits.items():
+            write_jsonl(d / f"{name}.jsonl", items)
+        rng = random.Random(f"{a.seed}:rob:{i}")
+        rob = [x for x in (inject(dms[s.meta["source"]], s, rng) for s in splits["test"]) if x is not None]
+        write_jsonl(d / "robustness_test.jsonl", rob)
+        test_seen.update(s.id for s in splits["test"])
+        report["per_fold"].append({
+            "fold": i, "splits": split_stats(splits),
+            "families": {k: sorted({s.group_id for s in v}) for k, v in splits.items()},
+            "test_per_constraint": counts(splits["test"], constraint),
+            "robustness_test": {"samples": len(rob),
+                                "class_balance": counts(rob, lambda s: OPTIONS[s.answer_idx])},
+        })
+    # every sample is in exactly one test fold
+    assert set(test_seen) == {s.id for s in kept} and max(test_seen.values()) == 1
+    report["per_constraint_all"] = counts(kept, constraint)
+    report["per_operator_all"] = counts(kept, operator_key)
+    (out / "stats.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    tmpl = src / "hand_labeled_TEMPLATE.json"
+    if tmpl.exists():
+        (out / "hand_labeled_TEMPLATE.json").write_text(tmpl.read_text(encoding="utf-8"), encoding="utf-8")
+    print(json.dumps({"kept": len(kept), "folds": [
+        {"test": f["splits"]["test"]["samples"], "test_families": len(f["families"]["test"]),
+         "dev_select_families": len(f["families"]["dev_select"]),
+         "robustness": f["robustness_test"]["samples"]} for f in report["per_fold"]]}, indent=1))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ data/
 
 # AWS CDK outputs
 infra/cdk.out/
-infra/cdk-outputs.json
+infra/cdk-outputs*.json
 cdk.context.json
 
 # Temporary helper scripts and their logs (project root only)

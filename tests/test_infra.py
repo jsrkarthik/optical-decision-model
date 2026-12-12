@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -42,6 +43,15 @@ def test_role_has_no_broad_managed_policy(templates):
     for role in t.find_resources("AWS::IAM::Role").values():
         assert "ManagedPolicyArns" not in role["Properties"]
     t.resource_count_is("AWS::ECR::Repository", 1)
+
+
+def test_bedrock_batch_role_is_account_scoped(templates):
+    t = templates[1]
+    t.has_resource_properties("AWS::IAM::Role", {"AssumeRolePolicyDocument": {"Statement": Match.array_with([
+        Match.object_like({"Principal": {"Service": "bedrock.amazonaws.com"},
+                           "Condition": {"StringEquals": {"aws:SourceAccount": "123456789012"}}})])}})
+    policies = json.dumps(t.find_resources("AWS::IAM::Policy"))
+    assert "bedrock:InvokeModel" in policies and "bedrock/*" in policies
 
 
 def test_budget_thresholds(templates):

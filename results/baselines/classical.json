@@ -1,0 +1,6664 @@
+{
+ "seed": 11,
+ "hardware": "local CPU (development laptop)",
+ "tasks": {
+  "T1_soft_failure": {
+   "majority": {
+    "params": {
+     "train_positive_rate": 0.5
+    },
+    "fit_seconds": 0.0,
+    "dev_select": {
+     "n": 304,
+     "accuracy": 0.5,
+     "macro_f1": 0.3333333333333333,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.0,
+     "ece": 1.0000006436951624e-09,
+     "auroc": 0.5
+    },
+    "dev_calib": {
+     "n": 304,
+     "accuracy": 0.5,
+     "macro_f1": 0.3333333333333333,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.0,
+     "ece": 1.0000006436951624e-09,
+     "auroc": 0.5
+    },
+    "test": {
+     "n": 608,
+     "accuracy": 0.5,
+     "macro_f1": 0.3333333333333333,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.0,
+     "ece": 9.999950341472485e-10,
+     "auroc": 0.5,
+     "accuracy_ci95": {
+      "ci_low": 0.4588815789473684,
+      "ci_high": 0.5394736842105263,
+      "n_boot": 1000
+     },
+     "macro_f1_ci95": {
+      "ci_low": 0.314543404735062,
+      "ci_high": 0.3504273504273504,
+      "n_boot": 1000
+     },
+     "coverage_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 61,
+       "accuracy": 0.5081967213114754
+      },
+      {
+       "coverage": 0.2,
+       "n": 122,
+       "accuracy": 0.5
+      },
+      {
+       "coverage": 0.3,
+       "n": 182,
+       "accuracy": 0.5
+      },
+      {
+       "coverage": 0.4,
+       "n": 243,
+       "accuracy": 0.5020576131687243
+      },
+      {
+       "coverage": 0.5,
+       "n": 304,
+       "accuracy": 0.5
+      },
+      {
+       "coverage": 0.6,
+       "n": 365,
+       "accuracy": 0.5013698630136987
+      },
+      {
+       "coverage": 0.7,
+       "n": 426,
+       "accuracy": 0.5
+      },
+      {
+       "coverage": 0.8,
+       "n": 486,
+       "accuracy": 0.5
+      },
+      {
+       "coverage": 0.9,
+       "n": 547,
+       "accuracy": 0.5009140767824497
+      },
+      {
+       "coverage": 1.0,
+       "n": 608,
+       "accuracy": 0.5
+      }
+     ]
+    },
+    "test_breakdown": {
+     "by_failure_type": {
+      "ECL": {
+       "n": 103,
+       "accuracy": 0.0
+      },
+      "EDFA": {
+       "n": 96,
+       "accuracy": 0.0
+      },
+      "NLI": {
+       "n": 105,
+       "accuracy": 0.0
+      },
+      "none": {
+       "n": 304,
+       "accuracy": 1.0
+      }
+     }
+    },
+    "footprint": {
+     "method": "majority",
+     "task": "T1_soft_failure",
+     "hardware": "local CPU (development laptop)",
+     "batch_size": 64,
+     "n_batches": 20,
+     "warmup_batches": 3,
+     "latency_ms_median": 0.0013997778296470642,
+     "latency_ms_per_decision": 2.1871528588235378e-05,
+     "decisions_per_second": 45721541.407850966,
+     "peak_memory_mb": 0.00134,
+     "model_size_mb": 0.0,
+     "energy_j_per_1k": null,
+     "energy_note": "not measured (no power reading available on this hardware)",
+     "extra": {}
+    }
+   },
+   "threshold_rule": {
+    "params": {
+     "feature": "laser_current_ma_mean",
+     "threshold": 40.104178124852794,
+     "direction": ">",
+     "dev_select_macro_f1": 0.8134074346870221
+    },
+    "fit_seconds": 3.18,
+    "dev_select": {
+     "n": 304,
+     "accuracy": 0.819078947368421,
+     "macro_f1": 0.8134074346870221,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.638157894736842,
+     "ece": 0.1709210526315832,
+     "auroc": 0.819078947368421
+    },
+    "dev_calib": {
+     "n": 304,
+     "accuracy": 0.8453947368421053,
+     "macro_f1": 0.8425304458037142,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.6907894736842106,
+     "ece": 0.14460526315789898,
+     "auroc": 0.8453947368421053
+    },
+    "test": {
+     "n": 608,
+     "accuracy": 0.8355263157894737,
+     "macro_f1": 0.8320070733863838,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.6710526315789473,
+     "ece": 0.15447368421053298,
+     "auroc": 0.8355263157894737,
+     "accuracy_ci95": {
+      "ci_low": 0.8075657894736842,
+      "ci_high": 0.8634868421052632,
+      "n_boot": 1000
+     },
+     "macro_f1_ci95": {
+      "ci_low": 0.8025017618040874,
+      "ci_high": 0.860036832412523,
+      "n_boot": 1000
+     },
+     "coverage_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 61,
+       "accuracy": 0.8524590163934426
+      },
+      {
+       "coverage": 0.2,
+       "n": 122,
+       "accuracy": 0.8278688524590164
+      },
+      {
+       "coverage": 0.3,
+       "n": 182,
+       "accuracy": 0.8296703296703297
+      },
+      {
+       "coverage": 0.4,
+       "n": 243,
+       "accuracy": 0.8271604938271605
+      },
+      {
+       "coverage": 0.5,
+       "n": 304,
+       "accuracy": 0.8223684210526315
+      },
+      {
+       "coverage": 0.6,
+       "n": 365,
+       "accuracy": 0.8301369863013699
+      },
+      {
+       "coverage": 0.7,
+       "n": 426,
+       "accuracy": 0.8333333333333334
+      },
+      {
+       "coverage": 0.8,
+       "n": 486,
+       "accuracy": 0.8333333333333334
+      },
+      {
+       "coverage": 0.9,
+       "n": 547,
+       "accuracy": 0.829981718464351
+      },
+      {
+       "coverage": 1.0,
+       "n": 608,
+       "accuracy": 0.8355263157894737
+      }
+     ]
+    },
+    "test_breakdown": {
+     "by_failure_type": {
+      "ECL": {
+       "n": 103,
+       "accuracy": 1.0
+      },
+      "EDFA": {
+       "n": 96,
+       "accuracy": 0.0208
+      },
+      "NLI": {
+       "n": 105,
+       "accuracy": 1.0
+      },
+      "none": {
+       "n": 304,
+       "accuracy": 0.9803
+      }
+     }
+    },
+    "footprint": {
+     "method": "threshold_rule",
+     "task": "T1_soft_failure",
+     "hardware": "local CPU (development laptop)",
+     "batch_size": 64,
+     "n_batches": 20,
+     "warmup_batches": 3,
+     "latency_ms_median": 0.29395008459687233,
+     "latency_ms_per_decision": 0.00459297007182613,
+     "decisions_per_second": 217724.04007901743,
+     "peak_memory_mb": 0.014096,
+     "model_size_mb": 0.0,
+     "energy_j_per_1k": null,
+     "energy_note": "not measured (no power reading available on this hardware)",
+     "extra": {}
+    }
+   },
+   "xgboost": {
+    "params": {
+     "max_depth": 2,
+     "n_estimators": 100,
+     "learning_rate": 0.05,
+     "dev_select_macro_f1": 1.0,
+     "top_features": [
+      [
+       "power_dbm_min",
+       0.2304568737745285
+      ],
+      [
+       "laser_current_ma_mean",
+       0.20372165739536285
+      ],
+      [
+       "laser_current_ma_max",
+       0.18391664326190948
+      ],
+      [
+       "laser_current_ma_min",
+       0.1818385124206543
+      ],
+      [
+       "power_dbm_max",
+       0.17766982316970825
+      ],
+      [
+       "laser_current_ma_slope",
+       0.012182020582258701
+      ],
+      [
+       "power_dbm_mean",
+       0.009666165336966515
+      ],
+      [
+       "ber_db_max",
+       0.00027319221408106387
+      ]
+     ]
+    },
+    "fit_seconds": 11.37,
+    "dev_select": {
+     "n": 304,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 1.0,
+     "ece": 0.01235662254284283,
+     "auroc": 1.0
+    },
+    "dev_calib": {
+     "n": 304,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 1.0,
+     "ece": 0.01148687362499339,
+     "auroc": 1.0
+    },
+    "test": {
+     "n": 608,
+     "accuracy": 0.9983552631578947,
+     "macro_f1": 0.9983552587086075,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.9967105263157894,
+     "ece": 0.011610220333463268,
+     "auroc": 1.0,
+     "accuracy_ci95": {
+      "ci_low": 0.9950657894736842,
+      "ci_high": 1.0,
+      "n_boot": 1000
+     },
+     "macro_f1_ci95": {
+      "ci_low": 0.9950454035524239,
+      "ci_high": 1.0,
+      "n_boot": 1000
+     },
+     "coverage_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 61,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.2,
+       "n": 122,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.3,
+       "n": 182,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.4,
+       "n": 243,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.5,
+       "n": 304,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.6,
+       "n": 365,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.7,
+       "n": 426,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.8,
+       "n": 486,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.9,
+       "n": 547,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 1.0,
+       "n": 608,
+       "accuracy": 0.9983552631578947
+      }
+     ]
+    },
+    "test_breakdown": {
+     "by_failure_type": {
+      "ECL": {
+       "n": 103,
+       "accuracy": 0.9903
+      },
+      "EDFA": {
+       "n": 96,
+       "accuracy": 1.0
+      },
+      "NLI": {
+       "n": 105,
+       "accuracy": 1.0
+      },
+      "none": {
+       "n": 304,
+       "accuracy": 1.0
+      }
+     }
+    },
+    "footprint": {
+     "method": "xgboost",
+     "task": "T1_soft_failure",
+     "hardware": "local CPU (development laptop)",
+     "batch_size": 64,
+     "n_batches": 20,
+     "warmup_batches": 3,
+     "latency_ms_median": 1.8351501785218716,
+     "latency_ms_per_decision": 0.028674221539404243,
+     "decisions_per_second": 34874.53002432152,
+     "peak_memory_mb": 0.087197,
+     "model_size_mb": 0.09574,
+     "energy_j_per_1k": null,
+     "energy_note": "not measured (no power reading available on this hardware)",
+     "extra": {}
+    }
+   },
+   "xgboost+platt": {
+    "params": {
+     "max_depth": 2,
+     "n_estimators": 100,
+     "learning_rate": 0.05,
+     "dev_select_macro_f1": 1.0,
+     "top_features": [
+      [
+       "power_dbm_min",
+       0.2304568737745285
+      ],
+      [
+       "laser_current_ma_mean",
+       0.20372165739536285
+      ],
+      [
+       "laser_current_ma_max",
+       0.18391664326190948
+      ],
+      [
+       "laser_current_ma_min",
+       0.1818385124206543
+      ],
+      [
+       "power_dbm_max",
+       0.17766982316970825
+      ],
+      [
+       "laser_current_ma_slope",
+       0.012182020582258701
+      ],
+      [
+       "power_dbm_mean",
+       0.009666165336966515
+      ],
+      [
+       "ber_db_max",
+       0.00027319221408106387
+      ]
+     ]
+    },
+    "fit_seconds": 11.37,
+    "dev_select": {
+     "n": 304,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 1.0,
+     "ece": 0.0005519485699052931,
+     "auroc": 1.0
+    },
+    "dev_calib": {
+     "n": 304,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 1.0,
+     "ece": 6.152850125554952e-05,
+     "auroc": 1.0
+    },
+    "test": {
+     "n": 608,
+     "accuracy": 0.9983552631578947,
+     "macro_f1": 0.9983552587086075,
+     "majority_accuracy": 0.5,
+     "baseline_adjusted": 0.9967105263157894,
+     "ece": 0.002107383688671862,
+     "auroc": 1.0,
+     "accuracy_ci95": {
+      "ci_low": 0.9950657894736842,
+      "ci_high": 1.0,
+      "n_boot": 1000
+     },
+     "macro_f1_ci95": {
+      "ci_low": 0.9950454035524239,
+      "ci_high": 1.0,
+      "n_boot": 1000
+     },
+     "coverage_accuracy": [
+      {
+       "coverage": 0.1,
+       "n": 61,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.2,
+       "n": 122,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.3,
+       "n": 182,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.4,
+       "n": 243,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.5,
+       "n": 304,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.6,
+       "n": 365,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.7,
+       "n": 426,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.8,
+       "n": 486,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 0.9,
+       "n": 547,
+       "accuracy": 1.0
+      },
+      {
+       "coverage": 1.0,
+       "n": 608,
+       "accuracy": 0.9983552631578947
+      }
+     ]
+    },
+    "test_breakdown": {
+     "by_failure_type": {
+      "ECL": {
+       "n": 103,
+       "accuracy": 0.9903
+      },
+      "EDFA": {
+       "n": 96,
+       "accuracy": 1.0
+      },
+      "NLI": {
+       "n": 105,
+       "accuracy": 1.0
+      },
+      "none": {
+       "n": 304,
+       "accuracy": 1.0
+      }
+     }
+    },
+    "footprint": {
+     "method": "xgboost+platt",
+     "task": "T1_soft_failure",
+     "hardware": "local CPU (development laptop)",
+     "batch_size": 64,
+     "n_batches": 20,
+     "warmup_batches": 3,
+     "latency_ms_median": 2.950049936771393,
+     "latency_ms_per_decision": 0.04609453026205301,
+     "decisions_per_second": 21694.548015022137,
+     "peak_memory_mb": 0.118641,
+     "model_size_mb": 0.09574,
+     "energy_j_per_1k": null,
+     "energy_note": "not measured (no power reading available on this hardware)",
+     "extra": {}
+    }
+   }
+  },
+  "T4_yang_validity": {
+   "protocol": "5-fold grouped CV by module family",
+   "methods": {
+    "majority": {
+     "folds": [
+      {
+       "fold": 0,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "n": 402
+      },
+      {
+       "fold": 1,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "n": 400
+      },
+      {
+       "fold": 2,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "n": 402
+      },
+      {
+       "fold": 3,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "n": 400
+      },
+      {
+       "fold": 4,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "n": 400
+      }
+     ],
+     "test": {
+      "accuracy": {
+       "mean": 0.5,
+       "ci_low": 0.5,
+       "ci_high": 0.5,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.3333333333333333,
+       "ci_low": 0.3333333333333333,
+       "ci_high": 0.3333333333333333,
+       "n": 5
+      },
+      "baseline_adjusted": {
+       "mean": 0.0,
+       "ci_low": 0.0,
+       "ci_high": 0.0,
+       "n": 5
+      },
+      "ece": {
+       "mean": 9.99997934143979e-10,
+       "ci_low": 9.999979052989831e-10,
+       "ci_high": 9.999979629889748e-10,
+       "n": 5
+      },
+      "auroc": {
+       "mean": 0.5,
+       "ci_low": 0.5,
+       "ci_high": 0.5,
+       "n": 5
+      }
+     },
+     "robustness_test": {
+      "accuracy": {
+       "mean": 0.5000393919888428,
+       "ci_low": 0.4701893592204397,
+       "ci_high": 0.529889424757246,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.3332162631212906,
+       "ci_low": 0.3201869922075081,
+       "ci_high": 0.3462455340350731,
+       "n": 5
+      }
+     },
+     "footprint": {
+      "method": "majority",
+      "task": "T4_yang_validity",
+      "hardware": "local CPU (development laptop)",
+      "batch_size": 64,
+      "n_batches": 20,
+      "warmup_batches": 3,
+      "latency_ms_median": 0.0017993152141571045,
+      "latency_ms_per_decision": 2.8114300221204758e-05,
+      "decisions_per_second": 35569087.33747412,
+      "peak_memory_mb": 0.001372,
+      "model_size_mb": 0.0,
+      "energy_j_per_1k": null,
+      "energy_note": "not measured (no power reading available on this hardware)",
+      "extra": {}
+     }
+    },
+    "tfidf_logreg": {
+     "folds": [
+      {
+       "fold": 0,
+       "accuracy": 0.6467661691542289,
+       "macro_f1": 0.615875322997416,
+       "n": 402
+      },
+      {
+       "fold": 1,
+       "accuracy": 0.6425,
+       "macro_f1": 0.6383203394224507,
+       "n": 400
+      },
+      {
+       "fold": 2,
+       "accuracy": 0.5796019900497512,
+       "macro_f1": 0.5435347868444922,
+       "n": 402
+      },
+      {
+       "fold": 3,
+       "accuracy": 0.7675,
+       "macro_f1": 0.7626809398345146,
+       "n": 400
+      },
+      {
+       "fold": 4,
+       "accuracy": 0.575,
+       "macro_f1": 0.5652173913043479,
+       "n": 400
+      }
+     ],
+     "test": {
+      "accuracy": {
+       "mean": 0.642273631840796,
+       "ci_low": 0.5457994367134678,
+       "ci_high": 0.7387478269681242,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.6251257560806442,
+       "ci_low": 0.5186430954283691,
+       "ci_high": 0.7316084167329194,
+       "n": 5
+      },
+      "baseline_adjusted": {
+       "mean": 0.284547263681592,
+       "ci_low": 0.09159887342693554,
+       "ci_high": 0.4774956539362485,
+       "n": 5
+      },
+      "ece": {
+       "mean": 0.10802277094350296,
+       "ci_low": 0.04351191264812612,
+       "ci_high": 0.1725336292388798,
+       "n": 5
+      },
+      "auroc": {
+       "mean": 0.7366329582807356,
+       "ci_low": 0.6458704519236919,
+       "ci_high": 0.8273954646377794,
+       "n": 5
+      }
+     },
+     "robustness_test": {
+      "accuracy": {
+       "mean": 0.5928860660757309,
+       "ci_low": 0.5165900097603143,
+       "ci_high": 0.6691821223911475,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.5599286111793638,
+       "ci_low": 0.45137558600908373,
+       "ci_high": 0.6684816363496437,
+       "n": 5
+      }
+     },
+     "footprint": {
+      "method": "tfidf_logreg",
+      "task": "T4_yang_validity",
+      "hardware": "local CPU (development laptop)",
+      "batch_size": 64,
+      "n_batches": 20,
+      "warmup_batches": 3,
+      "latency_ms_median": 1599.0794501267374,
+      "latency_ms_per_decision": 24.98561640823027,
+      "decisions_per_second": 40.02302699526755,
+      "peak_memory_mb": 4.20088,
+      "model_size_mb": 2.902828,
+      "energy_j_per_1k": null,
+      "energy_note": "not measured (no power reading available on this hardware)",
+      "extra": {}
+     }
+    },
+    "tfidf_logreg+platt": {
+     "folds": [
+      {
+       "fold": 0,
+       "accuracy": 0.6890547263681592,
+       "macro_f1": 0.6778412478602889,
+       "n": 402
+      },
+      {
+       "fold": 1,
+       "accuracy": 0.625,
+       "macro_f1": 0.6020797962648556,
+       "n": 400
+      },
+      {
+       "fold": 2,
+       "accuracy": 0.6567164179104478,
+       "macro_f1": 0.6565804135198712,
+       "n": 402
+      },
+      {
+       "fold": 3,
+       "accuracy": 0.8025,
+       "macro_f1": 0.801844849533771,
+       "n": 400
+      },
+      {
+       "fold": 4,
+       "accuracy": 0.63,
+       "macro_f1": 0.6020542604393536,
+       "n": 400
+      }
+     ],
+     "test": {
+      "accuracy": {
+       "mean": 0.6806542288557214,
+       "ci_low": 0.5903739816112378,
+       "ci_high": 0.7709344761002049,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.6680801135236281,
+       "ci_low": 0.566393633343601,
+       "ci_high": 0.7697665937036551,
+       "n": 5
+      },
+      "baseline_adjusted": {
+       "mean": 0.3613084577114428,
+       "ci_low": 0.1807479632224757,
+       "ci_high": 0.54186895220041,
+       "n": 5
+      },
+      "ece": {
+       "mean": 0.12286046293186333,
+       "ci_low": 0.06489023589952997,
+       "ci_high": 0.18083068996419668,
+       "n": 5
+      },
+      "auroc": {
+       "mean": 0.7366329582807356,
+       "ci_low": 0.6458704519236919,
+       "ci_high": 0.8273954646377794,
+       "n": 5
+      }
+     },
+     "robustness_test": {
+      "accuracy": {
+       "mean": 0.6374080451292505,
+       "ci_low": 0.5505714065152192,
+       "ci_high": 0.7242446837432819,
+       "n": 5
+      },
+      "macro_f1": {
+       "mean": 0.6119380833834499,
+       "ci_low": 0.4952786057607985,
+       "ci_high": 0.7285975610061013,
+       "n": 5
+      }
+     },
+     "footprint": {
+      "method": "tfidf_logreg+platt",
+      "task": "T4_yang_validity",
+      "hardware": "local CPU (development laptop)",
+      "batch_size": 64,
+      "n_batches": 20,
+      "warmup_batches": 3,
+      "latency_ms_median": 1623.3045998960733,
+      "latency_ms_per_decision": 25.364134373376146,
+      "decisions_per_second": 39.42574918108246,
+      "peak_memory_mb": 4.202005,
+      "model_size_mb": 2.902828,
+      "energy_j_per_1k": null,
+      "energy_note": "not measured (no power reading available on this hardware)",
+      "extra": {}
+     }
+    },
+    "validator": {
+     "folds": [
+      {
+       "fold": 0,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "n": null
+      },
+      {
+       "fold": 1,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "n": null
+      },
+      {
+       "fold": 2,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "n": null
+      },
+      {
+       "fold": 3,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "n": null
+      },
+      {
+       "fold": 4,
+       "accuracy": 1.0,
+       "macro_f1": 1.0,
+       "n": null
+      }
+     ],
+     "reference_only": true,
+     "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+     "test": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+     }
+    }
+   },
+   "per_fold": [
+    {
+     "majority": {
+      "params": {
+       "train_positive_rate": 0.5
+      },
+      "fit_seconds": 0.0,
+      "dev_select": {
+       "n": 242,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000026958934076e-09,
+       "auroc": 0.5
+      },
+      "dev_calib": {
+       "n": 208,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000025423113794e-09,
+       "auroc": 0.5
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979086917018e-10,
+       "auroc": 0.5,
+       "accuracy_ci95": {
+        "ci_low": 0.4527363184079602,
+        "ci_high": 0.5497512437810945,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.3116438356164384,
+        "ci_high": 0.3547351524879615,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.1
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.4875
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.4214876033057851
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.3167701863354037
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.2537313432835821
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.21161825726141079
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.2846975088967972
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.37577639751552794
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.4447513812154696
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.5
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 35,
+         "accuracy": 0.0
+        },
+        "identity": {
+         "n": 40,
+         "accuracy": 0.0
+        },
+        "leafref": {
+         "n": 40,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 27,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 59,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 47,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 49,
+         "accuracy": 1.0
+        },
+        "contrast_enum": {
+         "n": 46,
+         "accuracy": 1.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 13,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 46,
+         "accuracy": 1.0
+        },
+        "enum": {
+         "n": 67,
+         "accuracy": 0.0
+        },
+        "enum+leafref_broken": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "enum+mandatory_missing": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "leafref_broken": {
+         "n": 39,
+         "accuracy": 0.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "leafref_broken+mandatory_missing": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "mandatory_missing": {
+         "n": 24,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+leafref_broken": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 51,
+         "accuracy": 0.0
+        },
+        "type_mismatch+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 1,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-netconf-acm": {
+         "n": 72,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-manifest-file": {
+         "n": 10,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-notification": {
+         "n": 20,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-path-computation": {
+         "n": 300,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 201,
+       "accuracy": 0.48756218905472637,
+       "macro_f1": 0.3277591973244147,
+       "majority_accuracy": 0.48756218905472637,
+       "baseline_adjusted": 0.0,
+       "ece": 0.012437811945276137,
+       "auroc": 0.5
+      },
+      "footprint": {
+       "method": "majority",
+       "task": "T4_yang_validity",
+       "hardware": "local CPU (development laptop)",
+       "batch_size": 64,
+       "n_batches": 20,
+       "warmup_batches": 3,
+       "latency_ms_median": 0.0017993152141571045,
+       "latency_ms_per_decision": 2.8114300221204758e-05,
+       "decisions_per_second": 35569087.33747412,
+       "peak_memory_mb": 0.001372,
+       "model_size_mb": 0.0,
+       "energy_j_per_1k": null,
+       "energy_note": "not measured (no power reading available on this hardware)",
+       "extra": {}
+      }
+     },
+     "tfidf_logreg": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.604265908282972,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.308
+         ],
+         [
+          "word__mandatory question:",
+          1.142
+         ],
+         [
+          "word__set tapi-common:context",
+          0.955
+         ],
+         [
+          "word__set",
+          0.892
+         ],
+         [
+          "word__- set",
+          0.892
+         ],
+         [
+          "word__false",
+          0.833
+         ],
+         [
+          "word__network-resource-type",
+          0.772
+         ],
+         [
+          "word__topology-uuid",
+          0.765
+         ],
+         [
+          "word__circuit-pack-name",
+          0.757
+         ],
+         [
+          "word__string mandatory",
+          0.7
+         ],
+         [
+          "word__source",
+          0.696
+         ],
+         [
+          "word__type leafref",
+          0.694
+         ],
+         [
+          "word__to string",
+          0.694
+         ],
+         [
+          "word__path",
+          0.694
+         ],
+         [
+          "word__leafref path",
+          0.694
+         ],
+         [
+          "word__leafref",
+          0.694
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.673
+         ],
+         [
+          "word__false schema",
+          0.665
+         ],
+         [
+          "word__administrative-state",
+          0.659
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          0.621
+         ],
+         [
+          "word__connectivity-service-end-point",
+          0.608
+         ],
+         [
+          "word__administrative-state schema",
+          0.563
+         ],
+         [
+          "word__type enumeration",
+          0.498
+         ],
+         [
+          "word__enumeration enum",
+          0.498
+         ],
+         [
+          "word__enumeration",
+          0.498
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -1.77
+         ],
+         [
+          "word__- delete",
+          -1.463
+         ],
+         [
+          "word__delete",
+          -1.463
+         ],
+         [
+          "word__string question:",
+          -1.028
+         ],
+         [
+          "word__subroute_id",
+          -0.914
+         ],
+         [
+          "word__type string",
+          -0.817
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.709
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.709
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.709
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -0.687
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -0.687
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -0.687
+         ],
+         [
+          "word__value",
+          -0.656
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -0.63
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -0.63
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -0.63
+         ],
+         [
+          "word__decimal64 question:",
+          -0.579
+         ],
+         [
+          "word__subroute_id schema",
+          -0.539
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.527
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.527
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.527
+         ],
+         [
+          "word__name",
+          -0.527
+         ],
+         [
+          "word__shelf-position",
+          -0.519
+         ],
+         [
+          "word__decimal64",
+          -0.473
+         ],
+         [
+          "word__type decimal64",
+          -0.473
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.87,
+      "dev_select": {
+       "n": 242,
+       "accuracy": 0.6198347107438017,
+       "macro_f1": 0.604265908282972,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2396694214876034,
+       "ece": 0.12709353459470843,
+       "auroc": 0.6309336793934841
+      },
+      "dev_calib": {
+       "n": 208,
+       "accuracy": 0.6057692307692307,
+       "macro_f1": 0.5973940137852893,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.21153846153846145,
+       "ece": 0.08854811183898811,
+       "auroc": 0.6577292899408284
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.6467661691542289,
+       "macro_f1": 0.615875322997416,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2935323383084578,
+       "ece": 0.10053851967755399,
+       "auroc": 0.744734041236603,
+       "accuracy_ci95": {
+        "ci_low": 0.6019900497512438,
+        "ci_high": 0.6915422885572139,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.5689654024175019,
+        "ci_high": 0.6640864366267433,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 1.0
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.9
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.8429752066115702
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.7577639751552795
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.7263681592039801
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.7012448132780082
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.7117437722419929
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.6925465838509317
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.6740331491712708
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.6467661691542289
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 35,
+         "accuracy": 0.1143
+        },
+        "identity": {
+         "n": 40,
+         "accuracy": 0.425
+        },
+        "leafref": {
+         "n": 40,
+         "accuracy": 1.0
+        },
+        "mandatory": {
+         "n": 27,
+         "accuracy": 0.0741
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 0.9303
+        },
+        "type_mismatch": {
+         "n": 59,
+         "accuracy": 0.1695
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 47,
+         "accuracy": 0.8085
+        },
+        "benign_set": {
+         "n": 49,
+         "accuracy": 0.9796
+        },
+        "contrast_enum": {
+         "n": 46,
+         "accuracy": 0.9348
+        },
+        "contrast_mandatory_missing": {
+         "n": 13,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 46,
+         "accuracy": 0.9783
+        },
+        "enum": {
+         "n": 67,
+         "accuracy": 0.2388
+        },
+        "enum+leafref_broken": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "enum+mandatory_missing": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.25
+        },
+        "leafref_broken": {
+         "n": 39,
+         "accuracy": 1.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "leafref_broken+mandatory_missing": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 24,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+leafref_broken": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 51,
+         "accuracy": 0.1176
+        },
+        "type_mismatch+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 1,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-netconf-acm": {
+         "n": 72,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-manifest-file": {
+         "n": 10,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-notification": {
+         "n": 20,
+         "accuracy": 0.6
+        },
+        "tapi:tapi-path-computation": {
+         "n": 300,
+         "accuracy": 0.69
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 201,
+       "accuracy": 0.5522388059701493,
+       "macro_f1": 0.45472630817458404,
+       "majority_accuracy": 0.48756218905472637,
+       "baseline_adjusted": 0.1262135922330098,
+       "ece": 0.1592554219899529,
+       "auroc": 0.6765405191202695
+      },
+      "footprint": {
+       "method": "tfidf_logreg",
+       "task": "T4_yang_validity",
+       "hardware": "local CPU (development laptop)",
+       "batch_size": 64,
+       "n_batches": 20,
+       "warmup_batches": 3,
+       "latency_ms_median": 1599.0794501267374,
+       "latency_ms_per_decision": 24.98561640823027,
+       "decisions_per_second": 40.02302699526755,
+       "peak_memory_mb": 4.20088,
+       "model_size_mb": 2.902828,
+       "energy_j_per_1k": null,
+       "energy_note": "not measured (no power reading available on this hardware)",
+       "extra": {}
+      }
+     },
+     "tfidf_logreg+platt": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.604265908282972,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.308
+         ],
+         [
+          "word__mandatory question:",
+          1.142
+         ],
+         [
+          "word__set tapi-common:context",
+          0.955
+         ],
+         [
+          "word__set",
+          0.892
+         ],
+         [
+          "word__- set",
+          0.892
+         ],
+         [
+          "word__false",
+          0.833
+         ],
+         [
+          "word__network-resource-type",
+          0.772
+         ],
+         [
+          "word__topology-uuid",
+          0.765
+         ],
+         [
+          "word__circuit-pack-name",
+          0.757
+         ],
+         [
+          "word__string mandatory",
+          0.7
+         ],
+         [
+          "word__source",
+          0.696
+         ],
+         [
+          "word__type leafref",
+          0.694
+         ],
+         [
+          "word__to string",
+          0.694
+         ],
+         [
+          "word__path",
+          0.694
+         ],
+         [
+          "word__leafref path",
+          0.694
+         ],
+         [
+          "word__leafref",
+          0.694
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.673
+         ],
+         [
+          "word__false schema",
+          0.665
+         ],
+         [
+          "word__administrative-state",
+          0.659
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          0.621
+         ],
+         [
+          "word__connectivity-service-end-point",
+          0.608
+         ],
+         [
+          "word__administrative-state schema",
+          0.563
+         ],
+         [
+          "word__type enumeration",
+          0.498
+         ],
+         [
+          "word__enumeration enum",
+          0.498
+         ],
+         [
+          "word__enumeration",
+          0.498
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -1.77
+         ],
+         [
+          "word__- delete",
+          -1.463
+         ],
+         [
+          "word__delete",
+          -1.463
+         ],
+         [
+          "word__string question:",
+          -1.028
+         ],
+         [
+          "word__subroute_id",
+          -0.914
+         ],
+         [
+          "word__type string",
+          -0.817
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.709
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.709
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.709
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -0.687
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -0.687
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -0.687
+         ],
+         [
+          "word__value",
+          -0.656
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -0.63
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -0.63
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -0.63
+         ],
+         [
+          "word__decimal64 question:",
+          -0.579
+         ],
+         [
+          "word__subroute_id schema",
+          -0.539
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.527
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.527
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.527
+         ],
+         [
+          "word__name",
+          -0.527
+         ],
+         [
+          "word__shelf-position",
+          -0.519
+         ],
+         [
+          "word__decimal64",
+          -0.473
+         ],
+         [
+          "word__type decimal64",
+          -0.473
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.87,
+      "dev_select": {
+       "n": 242,
+       "accuracy": 0.6074380165289256,
+       "macro_f1": 0.6008888425950037,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2148760330578512,
+       "ece": 0.054647718668198515,
+       "auroc": 0.6309336793934841
+      },
+      "dev_calib": {
+       "n": 208,
+       "accuracy": 0.6153846153846154,
+       "macro_f1": 0.6136342528095106,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.23076923076923084,
+       "ece": 0.11439465470096662,
+       "auroc": 0.6577292899408284
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.6890547263681592,
+       "macro_f1": 0.6778412478602889,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.37810945273631846,
+       "ece": 0.1254522246743897,
+       "auroc": 0.744734041236603,
+       "accuracy_ci95": {
+        "ci_low": 0.6442786069651741,
+        "ci_high": 0.736318407960199,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.6315982404692082,
+        "ci_high": 0.7265446517955695,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 1.0
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.9
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.8760330578512396
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.8074534161490683
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.7114427860696517
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.6929460580912863
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.7153024911032029
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.7111801242236024
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.7071823204419889
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.6890547263681592
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 35,
+         "accuracy": 0.2286
+        },
+        "identity": {
+         "n": 40,
+         "accuracy": 0.875
+        },
+        "leafref": {
+         "n": 40,
+         "accuracy": 1.0
+        },
+        "mandatory": {
+         "n": 27,
+         "accuracy": 0.0741
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 0.8756
+        },
+        "type_mismatch": {
+         "n": 59,
+         "accuracy": 0.2712
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 47,
+         "accuracy": 0.8085
+        },
+        "benign_set": {
+         "n": 49,
+         "accuracy": 0.898
+        },
+        "contrast_enum": {
+         "n": 46,
+         "accuracy": 0.8261
+        },
+        "contrast_mandatory_missing": {
+         "n": 13,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 46,
+         "accuracy": 0.9348
+        },
+        "enum": {
+         "n": 67,
+         "accuracy": 0.5672
+        },
+        "enum+leafref_broken": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "enum+mandatory_missing": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.25
+        },
+        "leafref_broken": {
+         "n": 39,
+         "accuracy": 1.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "leafref_broken+mandatory_missing": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 24,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+leafref_broken": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 51,
+         "accuracy": 0.2353
+        },
+        "type_mismatch+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 1,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-netconf-acm": {
+         "n": 72,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-manifest-file": {
+         "n": 10,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-notification": {
+         "n": 20,
+         "accuracy": 0.6
+        },
+        "tapi:tapi-path-computation": {
+         "n": 300,
+         "accuracy": 0.7467
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 201,
+       "accuracy": 0.5572139303482587,
+       "macro_f1": 0.4999860245409062,
+       "majority_accuracy": 0.48756218905472637,
+       "baseline_adjusted": 0.1359223300970874,
+       "ece": 0.11435612985750745,
+       "auroc": 0.6765405191202695
+      },
+      "footprint": {
+       "method": "tfidf_logreg+platt",
+       "task": "T4_yang_validity",
+       "hardware": "local CPU (development laptop)",
+       "batch_size": 64,
+       "n_batches": 20,
+       "warmup_batches": 3,
+       "latency_ms_median": 1623.3045998960733,
+       "latency_ms_per_decision": 25.364134373376146,
+       "decisions_per_second": 39.42574918108246,
+       "peak_memory_mb": 4.202005,
+       "model_size_mb": 2.902828,
+       "energy_j_per_1k": null,
+       "energy_note": "not measured (no power reading available on this hardware)",
+       "extra": {}
+      }
+     },
+     "validator": {
+      "reference_only": true,
+      "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+      "test": {
+       "accuracy": 1.0,
+       "macro_f1": 1.0
+      }
+     }
+    },
+    {
+     "majority": {
+      "params": {
+       "train_positive_rate": 0.5
+      },
+      "fit_seconds": 0.0,
+      "dev_select": {
+       "n": 238,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000026801024724e-09,
+       "auroc": 0.5
+      },
+      "dev_calib": {
+       "n": 214,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000025729602393e-09,
+       "auroc": 0.5
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979511121638e-10,
+       "auroc": 0.5,
+       "accuracy_ci95": {
+        "ci_low": 0.45,
+        "ci_high": 0.545,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.3103448275862069,
+        "ci_high": 0.35275080906148865,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.15
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.45
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.3
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.225
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.18
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.225
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.3357142857142857
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.41875
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.48333333333333334
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.5
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 47,
+         "accuracy": 0.0
+        },
+        "identity": {
+         "n": 36,
+         "accuracy": 0.0
+        },
+        "leafref": {
+         "n": 39,
+         "accuracy": 0.0
+        },
+        "length": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 14,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 54,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 44,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 58,
+         "accuracy": 1.0
+        },
+        "contrast_enum": {
+         "n": 43,
+         "accuracy": 1.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 9,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 45,
+         "accuracy": 1.0
+        },
+        "enum": {
+         "n": 75,
+         "accuracy": 0.0
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "leafref_broken": {
+         "n": 38,
+         "accuracy": 0.0
+        },
+        "leafref_broken+enum": {
+         "n": 5,
+         "accuracy": 0.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing": {
+         "n": 13,
+         "accuracy": 0.0
+        },
+        "range": {
+         "n": 10,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 46,
+         "accuracy": 0.0
+        },
+        "type_mismatch+enum": {
+         "n": 5,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-key-chain": {
+         "n": 12,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-prot-equipment-aps": {
+         "n": 60,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-oam": {
+         "n": 300,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-virtual-network": {
+         "n": 28,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 212,
+       "accuracy": 0.4858490566037736,
+       "macro_f1": 0.326984126984127,
+       "majority_accuracy": 0.4858490566037736,
+       "baseline_adjusted": 0.0,
+       "ece": 0.014150944396228979,
+       "auroc": 0.5
+      }
+     },
+     "tfidf_logreg": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.5940674823878384,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.524
+         ],
+         [
+          "word__mandatory question:",
+          1.346
+         ],
+         [
+          "word__set tapi-common:context",
+          1.027
+         ],
+         [
+          "word__topology-uuid",
+          1.005
+         ],
+         [
+          "word__set",
+          0.95
+         ],
+         [
+          "word__- set",
+          0.95
+         ],
+         [
+          "word__string mandatory",
+          0.792
+         ],
+         [
+          "word__network-resource-type",
+          0.787
+         ],
+         [
+          "word__circuit-pack-name",
+          0.771
+         ],
+         [
+          "word__false",
+          0.752
+         ],
+         [
+          "word__administrative-state",
+          0.727
+         ],
+         [
+          "word__true",
+          0.705
+         ],
+         [
+          "word__true schema",
+          0.69
+         ],
+         [
+          "word__source",
+          0.675
+         ],
+         [
+          "word__false schema",
+          0.661
+         ],
+         [
+          "word__path-service-end-point",
+          0.64
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          0.616
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.588
+         ],
+         [
+          "word__link-uuid",
+          0.548
+         ],
+         [
+          "word__administrative-state schema",
+          0.545
+         ],
+         [
+          "word__type leafref",
+          0.541
+         ],
+         [
+          "word__to string",
+          0.541
+         ],
+         [
+          "word__path",
+          0.541
+         ],
+         [
+          "word__leafref path",
+          0.541
+         ],
+         [
+          "word__leafref",
+          0.541
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -1.625
+         ],
+         [
+          "word__- delete",
+          -1.418
+         ],
+         [
+          "word__delete",
+          -1.418
+         ],
+         [
+          "word__string question:",
+          -1.183
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -1.12
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -1.12
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -1.12
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.006
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -1.006
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.006
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.95
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.95
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.95
+         ],
+         [
+          "word__subroute_id",
+          -0.919
+         ],
+         [
+          "word__type string",
+          -0.788
+         ],
+         [
+          "word__topology-uuid schema",
+          -0.77
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.701
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.701
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.701
+         ],
+         [
+          "word__value",
+          -0.654
+         ],
+         [
+          "word__partition-type schema",
+          -0.597
+         ],
+         [
+          "word__subroute_id schema",
+          -0.542
+         ],
+         [
+          "word__name",
+          -0.529
+         ],
+         [
+          "word__decimal64 question:",
+          -0.526
+         ],
+         [
+          "word__shelf-position",
+          -0.511
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.85,
+      "dev_select": {
+       "n": 238,
+       "accuracy": 0.6134453781512605,
+       "macro_f1": 0.5940674823878384,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2268907563025211,
+       "ece": 0.06805084340190573,
+       "auroc": 0.642786526375256
+      },
+      "dev_calib": {
+       "n": 214,
+       "accuracy": 0.5654205607476636,
+       "macro_f1": 0.5116672800883327,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.13084112149532712,
+       "ece": 0.08135265312819581,
+       "auroc": 0.6289632282295397
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.6425,
+       "macro_f1": 0.6383203394224507,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2849999999999999,
+       "ece": 0.07175987496777401,
+       "auroc": 0.7132,
+       "accuracy_ci95": {
+        "ci_low": 0.6,
+        "ci_high": 0.69,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.5941558441558441,
+        "ci_high": 0.6868686868686869,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 1.0
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.8875
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.8583333333333333
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.7875
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.73
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.7041666666666667
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.6892857142857143
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.671875
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.6583333333333333
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.6425
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 47,
+         "accuracy": 0.9362
+        },
+        "identity": {
+         "n": 36,
+         "accuracy": 1.0
+        },
+        "leafref": {
+         "n": 39,
+         "accuracy": 0.8718
+        },
+        "length": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 14,
+         "accuracy": 0.4286
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.535
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 0.5
+        },
+        "type_mismatch": {
+         "n": 54,
+         "accuracy": 0.4815
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 44,
+         "accuracy": 0.9545
+        },
+        "benign_set": {
+         "n": 58,
+         "accuracy": 0.4483
+        },
+        "contrast_enum": {
+         "n": 43,
+         "accuracy": 0.2326
+        },
+        "contrast_mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 9,
+         "accuracy": 0.4444
+        },
+        "contrast_type_mismatch": {
+         "n": 45,
+         "accuracy": 0.5333
+        },
+        "enum": {
+         "n": 75,
+         "accuracy": 0.96
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "leafref_broken": {
+         "n": 38,
+         "accuracy": 0.8684
+        },
+        "leafref_broken+enum": {
+         "n": 5,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 13,
+         "accuracy": 0.3846
+        },
+        "range": {
+         "n": 10,
+         "accuracy": 0.4
+        },
+        "type_mismatch": {
+         "n": 46,
+         "accuracy": 0.3913
+        },
+        "type_mismatch+enum": {
+         "n": 5,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-key-chain": {
+         "n": 12,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-prot-equipment-aps": {
+         "n": 60,
+         "accuracy": 0.5667
+        },
+        "tapi:tapi-oam": {
+         "n": 300,
+         "accuracy": 0.6733
+        },
+        "tapi:tapi-virtual-network": {
+         "n": 28,
+         "accuracy": 0.5357
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 212,
+       "accuracy": 0.5990566037735849,
+       "macro_f1": 0.590296250824182,
+       "majority_accuracy": 0.4858490566037736,
+       "baseline_adjusted": 0.2201834862385322,
+       "ece": 0.07806369822562417,
+       "auroc": 0.6536919925180369
+      }
+     },
+     "tfidf_logreg+platt": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.5940674823878384,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.524
+         ],
+         [
+          "word__mandatory question:",
+          1.346
+         ],
+         [
+          "word__set tapi-common:context",
+          1.027
+         ],
+         [
+          "word__topology-uuid",
+          1.005
+         ],
+         [
+          "word__set",
+          0.95
+         ],
+         [
+          "word__- set",
+          0.95
+         ],
+         [
+          "word__string mandatory",
+          0.792
+         ],
+         [
+          "word__network-resource-type",
+          0.787
+         ],
+         [
+          "word__circuit-pack-name",
+          0.771
+         ],
+         [
+          "word__false",
+          0.752
+         ],
+         [
+          "word__administrative-state",
+          0.727
+         ],
+         [
+          "word__true",
+          0.705
+         ],
+         [
+          "word__true schema",
+          0.69
+         ],
+         [
+          "word__source",
+          0.675
+         ],
+         [
+          "word__false schema",
+          0.661
+         ],
+         [
+          "word__path-service-end-point",
+          0.64
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          0.616
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.588
+         ],
+         [
+          "word__link-uuid",
+          0.548
+         ],
+         [
+          "word__administrative-state schema",
+          0.545
+         ],
+         [
+          "word__type leafref",
+          0.541
+         ],
+         [
+          "word__to string",
+          0.541
+         ],
+         [
+          "word__path",
+          0.541
+         ],
+         [
+          "word__leafref path",
+          0.541
+         ],
+         [
+          "word__leafref",
+          0.541
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -1.625
+         ],
+         [
+          "word__- delete",
+          -1.418
+         ],
+         [
+          "word__delete",
+          -1.418
+         ],
+         [
+          "word__string question:",
+          -1.183
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -1.12
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -1.12
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -1.12
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.006
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -1.006
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.006
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.95
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.95
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.95
+         ],
+         [
+          "word__subroute_id",
+          -0.919
+         ],
+         [
+          "word__type string",
+          -0.788
+         ],
+         [
+          "word__topology-uuid schema",
+          -0.77
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.701
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.701
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.701
+         ],
+         [
+          "word__value",
+          -0.654
+         ],
+         [
+          "word__partition-type schema",
+          -0.597
+         ],
+         [
+          "word__subroute_id schema",
+          -0.542
+         ],
+         [
+          "word__name",
+          -0.529
+         ],
+         [
+          "word__decimal64 question:",
+          -0.526
+         ],
+         [
+          "word__shelf-position",
+          -0.511
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.85,
+      "dev_select": {
+       "n": 238,
+       "accuracy": 0.5672268907563025,
+       "macro_f1": 0.564451077590036,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.134453781512605,
+       "ece": 0.08829101718771257,
+       "auroc": 0.642786526375256
+      },
+      "dev_calib": {
+       "n": 214,
+       "accuracy": 0.5934579439252337,
+       "macro_f1": 0.5847440615590498,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.1869158878504673,
+       "ece": 0.10019647329227081,
+       "auroc": 0.6289632282295397
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.625,
+       "macro_f1": 0.6020797962648556,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.25,
+       "ece": 0.10273696932437601,
+       "auroc": 0.7132,
+       "accuracy_ci95": {
+        "ci_low": 0.58,
+        "ci_high": 0.6725,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.5533561060052461,
+        "ci_high": 0.6504530666021349,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 1.0
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.9
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.7666666666666667
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.71875
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.71
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.6791666666666667
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.6678571428571428
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.65625
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.6444444444444445
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.625
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 47,
+         "accuracy": 1.0
+        },
+        "identity": {
+         "n": 36,
+         "accuracy": 1.0
+        },
+        "leafref": {
+         "n": 39,
+         "accuracy": 1.0
+        },
+        "length": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 14,
+         "accuracy": 0.7143
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.385
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 54,
+         "accuracy": 0.6111
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 44,
+         "accuracy": 0.8636
+        },
+        "benign_set": {
+         "n": 58,
+         "accuracy": 0.3276
+        },
+        "contrast_enum": {
+         "n": 43,
+         "accuracy": 0.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 9,
+         "accuracy": 0.1111
+        },
+        "contrast_type_mismatch": {
+         "n": 45,
+         "accuracy": 0.4
+        },
+        "enum": {
+         "n": 75,
+         "accuracy": 1.0
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "leafref_broken": {
+         "n": 38,
+         "accuracy": 1.0
+        },
+        "leafref_broken+enum": {
+         "n": 5,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 13,
+         "accuracy": 0.6923
+        },
+        "range": {
+         "n": 10,
+         "accuracy": 0.8
+        },
+        "type_mismatch": {
+         "n": 46,
+         "accuracy": 0.5435
+        },
+        "type_mismatch+enum": {
+         "n": 5,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-key-chain": {
+         "n": 12,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-prot-equipment-aps": {
+         "n": 60,
+         "accuracy": 0.55
+        },
+        "tapi:tapi-oam": {
+         "n": 300,
+         "accuracy": 0.65
+        },
+        "tapi:tapi-virtual-network": {
+         "n": 28,
+         "accuracy": 0.5714
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 212,
+       "accuracy": 0.5849056603773585,
+       "macro_f1": 0.5403567556913373,
+       "majority_accuracy": 0.4858490566037736,
+       "baseline_adjusted": 0.19266055045871558,
+       "ece": 0.14773563852452004,
+       "auroc": 0.6536919925180369
+      }
+     },
+     "validator": {
+      "reference_only": true,
+      "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+      "test": {
+       "accuracy": 1.0,
+       "macro_f1": 1.0
+      }
+     }
+    },
+    {
+     "majority": {
+      "params": {
+       "train_positive_rate": 0.5
+      },
+      "fit_seconds": 0.0,
+      "dev_select": {
+       "n": 244,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000027035947242e-09,
+       "auroc": 0.5
+      },
+      "dev_calib": {
+       "n": 206,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000025316983438e-09,
+       "auroc": 0.5
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979086917018e-10,
+       "auroc": 0.5,
+       "accuracy_ci95": {
+        "ci_low": 0.4527363184079602,
+        "ci_high": 0.5497512437810945,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.3116438356164384,
+        "ci_high": 0.3547351524879615,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.3
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.35
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.23140495867768596
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.17391304347826086
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.13930348258706468
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.26141078838174275
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.3665480427046263
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.4472049689440994
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.49171270718232046
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.5
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 32,
+         "accuracy": 0.0
+        },
+        "identity": {
+         "n": 29,
+         "accuracy": 0.0
+        },
+        "length": {
+         "n": 29,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 57,
+         "accuracy": 0.0
+        },
+        "must": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 48,
+         "accuracy": 0.0
+        },
+        "when_or_choice": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 36,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 40,
+         "accuracy": 1.0
+        },
+        "contrast_enum": {
+         "n": 26,
+         "accuracy": 1.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 33,
+         "accuracy": 1.0
+        },
+        "contrast_must_violation": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 23,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 34,
+         "accuracy": 1.0
+        },
+        "enum": {
+         "n": 60,
+         "accuracy": 0.0
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "enum+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing": {
+         "n": 63,
+         "accuracy": 0.127
+        },
+        "mandatory_missing+enum": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "must_violation": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "must_violation+type_mismatch": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "range": {
+         "n": 29,
+         "accuracy": 0.0
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "range+mandatory_missing": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 40,
+         "accuracy": 0.0
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-network": {
+         "n": 18,
+         "accuracy": 0.5
+        },
+        "openroadm:ietf-network-topology": {
+         "n": 4,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-ltp-template": {
+         "n": 34,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-service": {
+         "n": 300,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-tca": {
+         "n": 42,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-common": {
+         "n": 4,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 400,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979511121638e-10,
+       "auroc": 0.5
+      }
+     },
+     "tfidf_logreg": {
+      "params": {
+       "C": 10.0,
+       "dev_select_macro_f1": 0.6256343679924465,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__set tapi-common:context",
+          4.59
+         ],
+         [
+          "word__mandatory",
+          4.551
+         ],
+         [
+          "word__mandatory question:",
+          3.942
+         ],
+         [
+          "word__false",
+          3.908
+         ],
+         [
+          "word__administrative-state schema",
+          3.625
+         ],
+         [
+          "word__false schema",
+          3.543
+         ],
+         [
+          "word__set",
+          3.462
+         ],
+         [
+          "word__- set",
+          3.462
+         ],
+         [
+          "word__true schema",
+          3.451
+         ],
+         [
+          "word__value true",
+          3.056
+         ],
+         [
+          "word__source",
+          3.045
+         ],
+         [
+          "word__path-service-end-point",
+          2.82
+         ],
+         [
+          "word__delete org-openroadm-device:org-openroadm-device",
+          2.775
+         ],
+         [
+          "word__\"8\" schema",
+          2.736
+         ],
+         [
+          "word__\"8\"",
+          2.736
+         ],
+         [
+          "word__true",
+          2.622
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          2.357
+         ],
+         [
+          "word__connectivity-service-end-point",
+          2.341
+         ],
+         [
+          "word__path-comp-service name",
+          2.286
+         ],
+         [
+          "word__value false",
+          2.156
+         ],
+         [
+          "word__administrative-state",
+          2.018
+         ],
+         [
+          "word__end-point schema",
+          1.877
+         ],
+         [
+          "word__end-point mandatory",
+          1.877
+         ],
+         [
+          "word__string mandatory",
+          1.865
+         ],
+         [
+          "word__node-id schema",
+          1.79
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -8.732
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -5.733
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -5.733
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -5.733
+         ],
+         [
+          "word__- delete",
+          -5.397
+         ],
+         [
+          "word__delete",
+          -5.397
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -5.358
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -5.358
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -5.358
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -4.933
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -4.933
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -4.933
+         ],
+         [
+          "word__topology-uuid schema",
+          -4.559
+         ],
+         [
+          "word__\"photonic_media\" schema",
+          -2.893
+         ],
+         [
+          "word__partition-type schema",
+          -2.886
+         ],
+         [
+          "word__\"maintenance\"",
+          -2.735
+         ],
+         [
+          "word__\"maintenance\" schema",
+          -2.735
+         ],
+         [
+          "word__\"photonic_media\"",
+          -2.723
+         ],
+         [
+          "word__layer-protocol-name \"photonic_media\"",
+          -2.58
+         ],
+         [
+          "word__administrative-state \"maintenance\"",
+          -2.548
+         ],
+         [
+          "word__string question:",
+          -2.516
+         ],
+         [
+          "word__\"odu\" schema",
+          -2.454
+         ],
+         [
+          "word__\"outofservice\"",
+          -2.371
+         ],
+         [
+          "word__\"outofservice\" schema",
+          -2.371
+         ],
+         [
+          "word__administrative-state \"outofservice\"",
+          -2.371
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.95,
+      "dev_select": {
+       "n": 244,
+       "accuracy": 0.6270491803278688,
+       "macro_f1": 0.6256343679924465,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.25409836065573765,
+       "ece": 0.18724049522046315,
+       "auroc": 0.6650429991937651
+      },
+      "dev_calib": {
+       "n": 206,
+       "accuracy": 0.6407766990291263,
+       "macro_f1": 0.6399281934996222,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2815533980582525,
+       "ece": 0.14522329475863194,
+       "auroc": 0.7069469318503158
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.5796019900497512,
+       "macro_f1": 0.5435347868444922,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.15920398009950243,
+       "ece": 0.1975925748341093,
+       "auroc": 0.6926932501670751,
+       "accuracy_ci95": {
+        "ci_low": 0.5323383084577115,
+        "ci_high": 0.6268656716417911,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.49254289588106037,
+        "ci_high": 0.5926620086757839,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.975
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.925
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.8099173553719008
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.6894409937888198
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.6616915422885572
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.6804979253112033
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.6476868327402135
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.6211180124223602
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.585635359116022
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.5796019900497512
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 32,
+         "accuracy": 0.3438
+        },
+        "identity": {
+         "n": 29,
+         "accuracy": 1.0
+        },
+        "length": {
+         "n": 29,
+         "accuracy": 0.069
+        },
+        "mandatory": {
+         "n": 57,
+         "accuracy": 0.0351
+        },
+        "must": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 0.8607
+        },
+        "range": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 48,
+         "accuracy": 0.3333
+        },
+        "when_or_choice": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 36,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 40,
+         "accuracy": 0.85
+        },
+        "contrast_enum": {
+         "n": 26,
+         "accuracy": 0.5
+        },
+        "contrast_mandatory_missing": {
+         "n": 33,
+         "accuracy": 1.0
+        },
+        "contrast_must_violation": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 23,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 34,
+         "accuracy": 0.7353
+        },
+        "enum": {
+         "n": 60,
+         "accuracy": 0.65
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "enum+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing": {
+         "n": 63,
+         "accuracy": 0.127
+        },
+        "mandatory_missing+enum": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "must_violation": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "must_violation+type_mismatch": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 29,
+         "accuracy": 0.0345
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "range+mandatory_missing": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 40,
+         "accuracy": 0.35
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 0.5
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-network": {
+         "n": 18,
+         "accuracy": 0.6111
+        },
+        "openroadm:ietf-network-topology": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "openroadm:org-openroadm-ltp-template": {
+         "n": 34,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-service": {
+         "n": 300,
+         "accuracy": 0.61
+        },
+        "openroadm:org-openroadm-tca": {
+         "n": 42,
+         "accuracy": 0.381
+        },
+        "tapi:tapi-common": {
+         "n": 4,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 400,
+       "accuracy": 0.58,
+       "macro_f1": 0.5442708333333334,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.15999999999999992,
+       "ece": 0.2011190537027383,
+       "auroc": 0.6946
+      }
+     },
+     "tfidf_logreg+platt": {
+      "params": {
+       "C": 10.0,
+       "dev_select_macro_f1": 0.6256343679924465,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__set tapi-common:context",
+          4.59
+         ],
+         [
+          "word__mandatory",
+          4.551
+         ],
+         [
+          "word__mandatory question:",
+          3.942
+         ],
+         [
+          "word__false",
+          3.908
+         ],
+         [
+          "word__administrative-state schema",
+          3.625
+         ],
+         [
+          "word__false schema",
+          3.543
+         ],
+         [
+          "word__set",
+          3.462
+         ],
+         [
+          "word__- set",
+          3.462
+         ],
+         [
+          "word__true schema",
+          3.451
+         ],
+         [
+          "word__value true",
+          3.056
+         ],
+         [
+          "word__source",
+          3.045
+         ],
+         [
+          "word__path-service-end-point",
+          2.82
+         ],
+         [
+          "word__delete org-openroadm-device:org-openroadm-device",
+          2.775
+         ],
+         [
+          "word__\"8\" schema",
+          2.736
+         ],
+         [
+          "word__\"8\"",
+          2.736
+         ],
+         [
+          "word__true",
+          2.622
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          2.357
+         ],
+         [
+          "word__connectivity-service-end-point",
+          2.341
+         ],
+         [
+          "word__path-comp-service name",
+          2.286
+         ],
+         [
+          "word__value false",
+          2.156
+         ],
+         [
+          "word__administrative-state",
+          2.018
+         ],
+         [
+          "word__end-point schema",
+          1.877
+         ],
+         [
+          "word__end-point mandatory",
+          1.877
+         ],
+         [
+          "word__string mandatory",
+          1.865
+         ],
+         [
+          "word__node-id schema",
+          1.79
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -8.732
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -5.733
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -5.733
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -5.733
+         ],
+         [
+          "word__- delete",
+          -5.397
+         ],
+         [
+          "word__delete",
+          -5.397
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -5.358
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -5.358
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -5.358
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -4.933
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -4.933
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -4.933
+         ],
+         [
+          "word__topology-uuid schema",
+          -4.559
+         ],
+         [
+          "word__\"photonic_media\" schema",
+          -2.893
+         ],
+         [
+          "word__partition-type schema",
+          -2.886
+         ],
+         [
+          "word__\"maintenance\"",
+          -2.735
+         ],
+         [
+          "word__\"maintenance\" schema",
+          -2.735
+         ],
+         [
+          "word__\"photonic_media\"",
+          -2.723
+         ],
+         [
+          "word__layer-protocol-name \"photonic_media\"",
+          -2.58
+         ],
+         [
+          "word__administrative-state \"maintenance\"",
+          -2.548
+         ],
+         [
+          "word__string question:",
+          -2.516
+         ],
+         [
+          "word__\"odu\" schema",
+          -2.454
+         ],
+         [
+          "word__\"outofservice\"",
+          -2.371
+         ],
+         [
+          "word__\"outofservice\" schema",
+          -2.371
+         ],
+         [
+          "word__administrative-state \"outofservice\"",
+          -2.371
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.95,
+      "dev_select": {
+       "n": 244,
+       "accuracy": 0.6065573770491803,
+       "macro_f1": 0.5829950865199744,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.21311475409836067,
+       "ece": 0.13085664107564396,
+       "auroc": 0.6650429991937651
+      },
+      "dev_calib": {
+       "n": 206,
+       "accuracy": 0.6456310679611651,
+       "macro_f1": 0.6432011768334638,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.2912621359223302,
+       "ece": 0.0939757088147925,
+       "auroc": 0.7069469318503158
+      },
+      "test": {
+       "n": 402,
+       "accuracy": 0.6567164179104478,
+       "macro_f1": 0.6565804135198712,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.31343283582089554,
+       "ece": 0.11103738060099436,
+       "auroc": 0.6926932501670751,
+       "accuracy_ci95": {
+        "ci_low": 0.6069651741293532,
+        "ci_high": 0.6990049751243781,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.6069651741293532,
+        "ci_high": 0.6990031125659797,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.825
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.825
+        },
+        {
+         "coverage": 0.3,
+         "n": 121,
+         "accuracy": 0.8264462809917356
+        },
+        {
+         "coverage": 0.4,
+         "n": 161,
+         "accuracy": 0.7267080745341615
+        },
+        {
+         "coverage": 0.5,
+         "n": 201,
+         "accuracy": 0.6616915422885572
+        },
+        {
+         "coverage": 0.6,
+         "n": 241,
+         "accuracy": 0.6639004149377593
+        },
+        {
+         "coverage": 0.7,
+         "n": 281,
+         "accuracy": 0.6512455516014235
+        },
+        {
+         "coverage": 0.8,
+         "n": 322,
+         "accuracy": 0.6677018633540373
+        },
+        {
+         "coverage": 0.9,
+         "n": 362,
+         "accuracy": 0.6657458563535912
+        },
+        {
+         "coverage": 1.0,
+         "n": 402,
+         "accuracy": 0.6567164179104478
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 32,
+         "accuracy": 0.9688
+        },
+        "identity": {
+         "n": 29,
+         "accuracy": 1.0
+        },
+        "length": {
+         "n": 29,
+         "accuracy": 0.8276
+        },
+        "mandatory": {
+         "n": 57,
+         "accuracy": 0.4211
+        },
+        "must": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "none": {
+         "n": 201,
+         "accuracy": 0.6368
+        },
+        "range": {
+         "n": 3,
+         "accuracy": 0.6667
+        },
+        "type_mismatch": {
+         "n": 48,
+         "accuracy": 0.5
+        },
+        "when_or_choice": {
+         "n": 2,
+         "accuracy": 0.5
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 36,
+         "accuracy": 0.9444
+        },
+        "benign_set": {
+         "n": 40,
+         "accuracy": 0.625
+        },
+        "contrast_enum": {
+         "n": 26,
+         "accuracy": 0.1154
+        },
+        "contrast_mandatory_missing": {
+         "n": 33,
+         "accuracy": 1.0
+        },
+        "contrast_must_violation": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "contrast_range": {
+         "n": 23,
+         "accuracy": 0.2174
+        },
+        "contrast_type_mismatch": {
+         "n": 34,
+         "accuracy": 0.5882
+        },
+        "enum": {
+         "n": 60,
+         "accuracy": 0.9833
+        },
+        "enum+mandatory_missing": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "enum+range": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 63,
+         "accuracy": 0.4603
+        },
+        "mandatory_missing+enum": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "must_violation": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "must_violation+type_mismatch": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 29,
+         "accuracy": 0.7931
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "range+mandatory_missing": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 40,
+         "accuracy": 0.5
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:ietf-network": {
+         "n": 18,
+         "accuracy": 0.7778
+        },
+        "openroadm:ietf-network-topology": {
+         "n": 4,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-ltp-template": {
+         "n": 34,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-service": {
+         "n": 300,
+         "accuracy": 0.72
+        },
+        "openroadm:org-openroadm-tca": {
+         "n": 42,
+         "accuracy": 0.2857
+        },
+        "tapi:tapi-common": {
+         "n": 4,
+         "accuracy": 0.75
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 400,
+       "accuracy": 0.66,
+       "macro_f1": 0.6598639455782312,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.32000000000000006,
+       "ece": 0.11133334883588585,
+       "auroc": 0.6946
+      }
+     },
+     "validator": {
+      "reference_only": true,
+      "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+      "test": {
+       "accuracy": 1.0,
+       "macro_f1": 1.0
+      }
+     }
+    },
+    {
+     "majority": {
+      "params": {
+       "train_positive_rate": 0.5
+      },
+      "fit_seconds": 0.0,
+      "dev_select": {
+       "n": 204,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000025208772094e-09,
+       "auroc": 0.5
+      },
+      "dev_calib": {
+       "n": 248,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000027186247134e-09,
+       "auroc": 0.5
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979511121638e-10,
+       "auroc": 0.5,
+       "accuracy_ci95": {
+        "ci_low": 0.45,
+        "ci_high": 0.5475,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.3103448275862069,
+        "ci_high": 0.35379644588045234,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.35
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.4125
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.275
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.20625
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.165
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.2375
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.3464285714285714
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.428125
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.49166666666666664
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.5
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 40,
+         "accuracy": 0.0
+        },
+        "identity": {
+         "n": 51,
+         "accuracy": 0.0
+        },
+        "leafref": {
+         "n": 43,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 58,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 49,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 47,
+         "accuracy": 1.0
+        },
+        "contrast_enum": {
+         "n": 45,
+         "accuracy": 1.0
+        },
+        "contrast_leafref_broken": {
+         "n": 11,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 44,
+         "accuracy": 1.0
+        },
+        "enum": {
+         "n": 85,
+         "accuracy": 0.0
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "leafref_broken": {
+         "n": 42,
+         "accuracy": 0.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 3,
+         "accuracy": 0.0
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.0
+        },
+        "type_mismatch+enum": {
+         "n": 6,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:openconfig-telemetry": {
+         "n": 10,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-port-capability": {
+         "n": 18,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-routing": {
+         "n": 38,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-connectivity": {
+         "n": 300,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-eth": {
+         "n": 34,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 144,
+       "accuracy": 0.5416666666666666,
+       "macro_f1": 0.35135135135135137,
+       "majority_accuracy": 0.5416666666666666,
+       "baseline_adjusted": 0.0,
+       "ece": 0.04166666566666461,
+       "auroc": 0.5
+      }
+     },
+     "tfidf_logreg": {
+      "params": {
+       "C": 10.0,
+       "dev_select_macro_f1": 0.4889047959914102,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          4.997
+         ],
+         [
+          "word__mandatory question:",
+          4.378
+         ],
+         [
+          "word__set tapi-common:context",
+          4.131
+         ],
+         [
+          "word__administrative-state schema",
+          3.425
+         ],
+         [
+          "word__false",
+          3.296
+         ],
+         [
+          "word__source",
+          3.071
+         ],
+         [
+          "word__false schema",
+          3.021
+         ],
+         [
+          "word__set",
+          3.01
+         ],
+         [
+          "word__- set",
+          3.01
+         ],
+         [
+          "word__true schema",
+          2.817
+         ],
+         [
+          "word__path-service-end-point",
+          2.551
+         ],
+         [
+          "word__\"8\" schema",
+          2.434
+         ],
+         [
+          "word__\"8\"",
+          2.434
+         ],
+         [
+          "word__network-resource-type schema",
+          2.389
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          2.311
+         ],
+         [
+          "word__true",
+          2.187
+         ],
+         [
+          "word__delete org-openroadm-device:org-openroadm-device",
+          2.17
+         ],
+         [
+          "word__path-comp-service name",
+          2.082
+         ],
+         [
+          "word__value false",
+          2.006
+         ],
+         [
+          "word__value true",
+          1.99
+         ],
+         [
+          "word__circuit-pack-name",
+          1.978
+         ],
+         [
+          "word__network-resource-type",
+          1.869
+         ],
+         [
+          "word__type schema",
+          1.816
+         ],
+         [
+          "word__\"services\": \"connection-type\":\"point-to-point\"",
+          1.79
+         ],
+         [
+          "word__node-id schema",
+          1.718
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -7.058
+         ],
+         [
+          "word__- delete",
+          -4.184
+         ],
+         [
+          "word__delete",
+          -4.184
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -3.869
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -3.869
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -3.869
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -3.745
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -3.745
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -3.745
+         ],
+         [
+          "word__topology-uuid schema",
+          -3.724
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -3.55
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -3.55
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -3.55
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -3.348
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -3.348
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -3.348
+         ],
+         [
+          "word__string question:",
+          -2.9
+         ],
+         [
+          "word__\"maintenance\"",
+          -2.592
+         ],
+         [
+          "word__\"maintenance\" schema",
+          -2.592
+         ],
+         [
+          "word__\"photonic_media\"",
+          -2.541
+         ],
+         [
+          "word__\"photonic_media\" schema",
+          -2.541
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-tp\"",
+          -2.406
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-tp\" schema",
+          -2.406
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-tp\"",
+          -2.406
+         ],
+         [
+          "word__administrative-state \"maintenance\"",
+          -2.394
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.16,
+      "dev_select": {
+       "n": 204,
+       "accuracy": 0.5196078431372549,
+       "macro_f1": 0.4889047959914102,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.03921568627450989,
+       "ece": 0.2700439588168474,
+       "auroc": 0.6152441368704344
+      },
+      "dev_calib": {
+       "n": 248,
+       "accuracy": 0.6370967741935484,
+       "macro_f1": 0.636245110821382,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.27419354838709675,
+       "ece": 0.19401195357644307,
+       "auroc": 0.6651599895941728
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.7675,
+       "macro_f1": 0.7626809398345146,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.5349999999999999,
+       "ece": 0.07174730674278645,
+       "auroc": 0.858675,
+       "accuracy_ci95": {
+        "ci_low": 0.73,
+        "ci_high": 0.8075,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.7227543099102731,
+        "ci_high": 0.8043455874781176,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.95
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.8875
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.8916666666666667
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.9
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.87
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.8666666666666667
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.8535714285714285
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.828125
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.8055555555555556
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.7675
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 40,
+         "accuracy": 0.95
+        },
+        "identity": {
+         "n": 51,
+         "accuracy": 0.9804
+        },
+        "leafref": {
+         "n": 43,
+         "accuracy": 1.0
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.625
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 58,
+         "accuracy": 0.7414
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 49,
+         "accuracy": 0.7143
+        },
+        "benign_set": {
+         "n": 47,
+         "accuracy": 0.7872
+        },
+        "contrast_enum": {
+         "n": 45,
+         "accuracy": 0.4889
+        },
+        "contrast_leafref_broken": {
+         "n": 11,
+         "accuracy": 0.0
+        },
+        "contrast_range": {
+         "n": 4,
+         "accuracy": 0.75
+        },
+        "contrast_type_mismatch": {
+         "n": 44,
+         "accuracy": 0.6364
+        },
+        "enum": {
+         "n": 85,
+         "accuracy": 0.9647
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "leafref_broken": {
+         "n": 42,
+         "accuracy": 1.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.6512
+        },
+        "type_mismatch+enum": {
+         "n": 6,
+         "accuracy": 1.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:openconfig-telemetry": {
+         "n": 10,
+         "accuracy": 0.6
+        },
+        "openroadm:org-openroadm-port-capability": {
+         "n": 18,
+         "accuracy": 0.8333
+        },
+        "openroadm:org-openroadm-routing": {
+         "n": 38,
+         "accuracy": 0.7368
+        },
+        "tapi:tapi-connectivity": {
+         "n": 300,
+         "accuracy": 0.7733
+        },
+        "tapi:tapi-eth": {
+         "n": 34,
+         "accuracy": 0.7647
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 144,
+       "accuracy": 0.6944444444444444,
+       "macro_f1": 0.689594356261023,
+       "majority_accuracy": 0.5416666666666666,
+       "baseline_adjusted": 0.3333333333333333,
+       "ece": 0.0968140034102034,
+       "auroc": 0.769036519036519
+      }
+     },
+     "tfidf_logreg+platt": {
+      "params": {
+       "C": 10.0,
+       "dev_select_macro_f1": 0.4889047959914102,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          4.997
+         ],
+         [
+          "word__mandatory question:",
+          4.378
+         ],
+         [
+          "word__set tapi-common:context",
+          4.131
+         ],
+         [
+          "word__administrative-state schema",
+          3.425
+         ],
+         [
+          "word__false",
+          3.296
+         ],
+         [
+          "word__source",
+          3.071
+         ],
+         [
+          "word__false schema",
+          3.021
+         ],
+         [
+          "word__set",
+          3.01
+         ],
+         [
+          "word__- set",
+          3.01
+         ],
+         [
+          "word__true schema",
+          2.817
+         ],
+         [
+          "word__path-service-end-point",
+          2.551
+         ],
+         [
+          "word__\"8\" schema",
+          2.434
+         ],
+         [
+          "word__\"8\"",
+          2.434
+         ],
+         [
+          "word__network-resource-type schema",
+          2.389
+         ],
+         [
+          "word__org-openroadm-device:org-openroadm-device",
+          2.311
+         ],
+         [
+          "word__true",
+          2.187
+         ],
+         [
+          "word__delete org-openroadm-device:org-openroadm-device",
+          2.17
+         ],
+         [
+          "word__path-comp-service name",
+          2.082
+         ],
+         [
+          "word__value false",
+          2.006
+         ],
+         [
+          "word__value true",
+          1.99
+         ],
+         [
+          "word__circuit-pack-name",
+          1.978
+         ],
+         [
+          "word__network-resource-type",
+          1.869
+         ],
+         [
+          "word__type schema",
+          1.816
+         ],
+         [
+          "word__\"services\": \"connection-type\":\"point-to-point\"",
+          1.79
+         ],
+         [
+          "word__node-id schema",
+          1.718
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__delete tapi-common:context",
+          -7.058
+         ],
+         [
+          "word__- delete",
+          -4.184
+         ],
+         [
+          "word__delete",
+          -4.184
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -3.869
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -3.869
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -3.869
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -3.745
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -3.745
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -3.745
+         ],
+         [
+          "word__topology-uuid schema",
+          -3.724
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -3.55
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -3.55
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -3.55
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -3.348
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -3.348
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -3.348
+         ],
+         [
+          "word__string question:",
+          -2.9
+         ],
+         [
+          "word__\"maintenance\"",
+          -2.592
+         ],
+         [
+          "word__\"maintenance\" schema",
+          -2.592
+         ],
+         [
+          "word__\"photonic_media\"",
+          -2.541
+         ],
+         [
+          "word__\"photonic_media\" schema",
+          -2.541
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-tp\"",
+          -2.406
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-tp\" schema",
+          -2.406
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-tp\"",
+          -2.406
+         ],
+         [
+          "word__administrative-state \"maintenance\"",
+          -2.394
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.16,
+      "dev_select": {
+       "n": 204,
+       "accuracy": 0.5588235294117647,
+       "macro_f1": 0.4999455278352761,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.11764705882352944,
+       "ece": 0.21099025840069105,
+       "auroc": 0.6152441368704344
+      },
+      "dev_calib": {
+       "n": 248,
+       "accuracy": 0.6129032258064516,
+       "macro_f1": 0.6128024980483997,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.22580645161290325,
+       "ece": 0.06580526735443137,
+       "auroc": 0.6651599895941728
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.8025,
+       "macro_f1": 0.801844849533771,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.605,
+       "ece": 0.1997447367880178,
+       "auroc": 0.858675,
+       "accuracy_ci95": {
+        "ci_low": 0.765,
+        "ci_high": 0.8425,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.7647883094785306,
+        "ci_high": 0.8411407606331676,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.95
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.8875
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.9083333333333333
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.88125
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.875
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.8708333333333333
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.8535714285714285
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.840625
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.8194444444444444
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.8025
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 40,
+         "accuracy": 0.95
+        },
+        "identity": {
+         "n": 51,
+         "accuracy": 0.8627
+        },
+        "leafref": {
+         "n": 43,
+         "accuracy": 1.0
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.745
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 58,
+         "accuracy": 0.6724
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 49,
+         "accuracy": 0.898
+        },
+        "benign_set": {
+         "n": 47,
+         "accuracy": 0.8723
+        },
+        "contrast_enum": {
+         "n": 45,
+         "accuracy": 0.6
+        },
+        "contrast_leafref_broken": {
+         "n": 11,
+         "accuracy": 0.0
+        },
+        "contrast_range": {
+         "n": 4,
+         "accuracy": 0.75
+        },
+        "contrast_type_mismatch": {
+         "n": 44,
+         "accuracy": 0.7727
+        },
+        "enum": {
+         "n": 85,
+         "accuracy": 0.8941
+        },
+        "enum+leafref_broken": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "leafref_broken": {
+         "n": 42,
+         "accuracy": 1.0
+        },
+        "leafref_broken+enum": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "leafref_broken+type_mismatch": {
+         "n": 3,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 8,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.5581
+        },
+        "type_mismatch+enum": {
+         "n": 6,
+         "accuracy": 1.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:openconfig-telemetry": {
+         "n": 10,
+         "accuracy": 0.8
+        },
+        "openroadm:org-openroadm-port-capability": {
+         "n": 18,
+         "accuracy": 0.8333
+        },
+        "openroadm:org-openroadm-routing": {
+         "n": 38,
+         "accuracy": 0.7632
+        },
+        "tapi:tapi-connectivity": {
+         "n": 300,
+         "accuracy": 0.81
+        },
+        "tapi:tapi-eth": {
+         "n": 34,
+         "accuracy": 0.7647
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 144,
+       "accuracy": 0.7361111111111112,
+       "macro_f1": 0.7352941176470589,
+       "majority_accuracy": 0.5416666666666666,
+       "baseline_adjusted": 0.4242424242424244,
+       "ece": 0.1834548552811811,
+       "auroc": 0.769036519036519
+      }
+     },
+     "validator": {
+      "reference_only": true,
+      "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+      "test": {
+       "accuracy": 1.0,
+       "macro_f1": 1.0
+      }
+     }
+    },
+    {
+     "majority": {
+      "params": {
+       "train_positive_rate": 0.5
+      },
+      "fit_seconds": 0.0,
+      "dev_select": {
+       "n": 484,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.99996471304152e-10,
+       "auroc": 0.5
+      },
+      "dev_calib": {
+       "n": 220,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 1.0000026019373433e-09,
+       "auroc": 0.5
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.5,
+       "macro_f1": 0.3333333333333333,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.0,
+       "ece": 9.999979511121638e-10,
+       "auroc": 0.5,
+       "accuracy_ci95": {
+        "ci_low": 0.4525,
+        "ci_high": 0.55,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.31153184165232356,
+        "ci_high": 0.3548387096774194,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.2
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.1
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.06666666666666667
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.1625
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.33
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.44166666666666665
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.4785714285714286
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.475
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.475
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.5
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 45,
+         "accuracy": 0.0
+        },
+        "identity": {
+         "n": 25,
+         "accuracy": 0.0
+        },
+        "leafref": {
+         "n": 22,
+         "accuracy": 0.0
+        },
+        "length": {
+         "n": 15,
+         "accuracy": 0.0
+        },
+        "mandatory": {
+         "n": 37,
+         "accuracy": 0.0
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 55,
+         "accuracy": 0.0
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 41,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 44,
+         "accuracy": 1.0
+        },
+        "contrast_enum": {
+         "n": 42,
+         "accuracy": 1.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 17,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 13,
+         "accuracy": 1.0
+        },
+        "contrast_type_mismatch": {
+         "n": 43,
+         "accuracy": 1.0
+        },
+        "enum": {
+         "n": 68,
+         "accuracy": 0.0
+        },
+        "enum+mandatory_missing": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "leafref_broken": {
+         "n": 20,
+         "accuracy": 0.0
+        },
+        "leafref_broken+enum": {
+         "n": 4,
+         "accuracy": 0.0
+        },
+        "mandatory_missing": {
+         "n": 32,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "range": {
+         "n": 14,
+         "accuracy": 0.0
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "range+type_mismatch": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.0
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-common-network": {
+         "n": 16,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-device": {
+         "n": 252,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-routing-policy": {
+         "n": 36,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-photonic-media": {
+         "n": 74,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-topology": {
+         "n": 22,
+         "accuracy": 0.5
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 336,
+       "accuracy": 0.4851190476190476,
+       "macro_f1": 0.32665330661322645,
+       "majority_accuracy": 0.4851190476190476,
+       "baseline_adjusted": 0.0,
+       "ece": 0.014880953380951956,
+       "auroc": 0.5
+      }
+     },
+     "tfidf_logreg": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.6203433421204912,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.126
+         ],
+         [
+          "word__mandatory question:",
+          1.041
+         ],
+         [
+          "word__topology-uuid",
+          1.025
+         ],
+         [
+          "word__set tapi-common:context",
+          0.936
+         ],
+         [
+          "word__set",
+          0.921
+         ],
+         [
+          "word__- set",
+          0.921
+         ],
+         [
+          "word__network-resource-type",
+          0.807
+         ],
+         [
+          "word__true",
+          0.665
+         ],
+         [
+          "word__true schema",
+          0.649
+         ],
+         [
+          "word__path-service-end-point",
+          0.638
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.602
+         ],
+         [
+          "word__false",
+          0.6
+         ],
+         [
+          "word__link-uuid",
+          0.549
+         ],
+         [
+          "word__false schema",
+          0.501
+         ],
+         [
+          "word__tapi-common:context",
+          0.484
+         ],
+         [
+          "word__network-resource-type schema",
+          0.482
+         ],
+         [
+          "word__string mandatory",
+          0.448
+         ],
+         [
+          "word__resourcetype",
+          0.442
+         ],
+         [
+          "word__tapi-topology:uuid to",
+          0.412
+         ],
+         [
+          "word__tapi-topology:uuid",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology-context tapi-topology:topology",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology-context",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology",
+          0.412
+         ],
+         [
+          "word__tapi-common:context tapi-topology:topology-context",
+          0.412
+         ],
+         [
+          "word__org-openroadm-network-resource:network-resource-tp mandatory",
+          0.404
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__- delete",
+          -1.591
+         ],
+         [
+          "word__delete",
+          -1.591
+         ],
+         [
+          "word__delete tapi-common:context",
+          -1.552
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -1.137
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -1.137
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -1.137
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.024
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -1.024
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.024
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.962
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.962
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.962
+         ],
+         [
+          "word__subroute_id",
+          -0.92
+         ],
+         [
+          "word__string question:",
+          -0.812
+         ],
+         [
+          "word__topology-uuid schema",
+          -0.767
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.713
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.713
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.713
+         ],
+         [
+          "word__name",
+          -0.684
+         ],
+         [
+          "word__value",
+          -0.665
+         ],
+         [
+          "word__type string",
+          -0.653
+         ],
+         [
+          "word__partition-type schema",
+          -0.597
+         ],
+         [
+          "word__subroute_id schema",
+          -0.54
+         ],
+         [
+          "word__decimal64 question:",
+          -0.511
+         ],
+         [
+          "word__subroute_id type",
+          -0.46
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.88,
+      "dev_select": {
+       "n": 484,
+       "accuracy": 0.621900826446281,
+       "macro_f1": 0.6203433421204912,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.24380165289256195,
+       "ece": 0.07288040338191826,
+       "auroc": 0.692746397104023
+      },
+      "dev_calib": {
+       "n": 220,
+       "accuracy": 0.5545454545454546,
+       "macro_f1": 0.482675880602745,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.10909090909090913,
+       "ece": 0.18870438251726002,
+       "auroc": 0.596198347107438
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.575,
+       "macro_f1": 0.5652173913043479,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.1499999999999999,
+       "ece": 0.09847557849529108,
+       "auroc": 0.6738625,
+       "accuracy_ci95": {
+        "ci_low": 0.5225,
+        "ci_high": 0.6225,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.5121290147716493,
+        "ci_high": 0.6129459397519799,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.975
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.8
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.7416666666666667
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.69375
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.62
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.6291666666666667
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.625
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.615625
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.5888888888888889
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.575
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 45,
+         "accuracy": 0.5111
+        },
+        "identity": {
+         "n": 25,
+         "accuracy": 1.0
+        },
+        "leafref": {
+         "n": 22,
+         "accuracy": 0.3182
+        },
+        "length": {
+         "n": 15,
+         "accuracy": 0.4
+        },
+        "mandatory": {
+         "n": 37,
+         "accuracy": 0.0541
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.725
+        },
+        "range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 55,
+         "accuracy": 0.4
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 41,
+         "accuracy": 1.0
+        },
+        "benign_set": {
+         "n": 44,
+         "accuracy": 0.7273
+        },
+        "contrast_enum": {
+         "n": 42,
+         "accuracy": 0.4048
+        },
+        "contrast_mandatory_missing": {
+         "n": 17,
+         "accuracy": 1.0
+        },
+        "contrast_range": {
+         "n": 13,
+         "accuracy": 0.5385
+        },
+        "contrast_type_mismatch": {
+         "n": 43,
+         "accuracy": 0.7209
+        },
+        "enum": {
+         "n": 68,
+         "accuracy": 0.6765
+        },
+        "enum+mandatory_missing": {
+         "n": 4,
+         "accuracy": 0.5
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 0.5
+        },
+        "leafref_broken": {
+         "n": 20,
+         "accuracy": 0.35
+        },
+        "leafref_broken+enum": {
+         "n": 4,
+         "accuracy": 0.5
+        },
+        "mandatory_missing": {
+         "n": 32,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "range": {
+         "n": 14,
+         "accuracy": 0.4286
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "range+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.4186
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 0.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 0.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-common-network": {
+         "n": 16,
+         "accuracy": 0.5
+        },
+        "openroadm:org-openroadm-device": {
+         "n": 252,
+         "accuracy": 0.5317
+        },
+        "openroadm:org-openroadm-routing-policy": {
+         "n": 36,
+         "accuracy": 0.5
+        },
+        "tapi:tapi-photonic-media": {
+         "n": 74,
+         "accuracy": 0.7432
+        },
+        "tapi:tapi-topology": {
+         "n": 22,
+         "accuracy": 0.6818
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 336,
+       "accuracy": 0.5386904761904762,
+       "macro_f1": 0.5207553073036965,
+       "majority_accuracy": 0.4851190476190476,
+       "baseline_adjusted": 0.10404624277456644,
+       "ece": 0.12217966251817498,
+       "auroc": 0.6604844143409341
+      }
+     },
+     "tfidf_logreg+platt": {
+      "params": {
+       "C": 1.0,
+       "dev_select_macro_f1": 0.6203433421204912,
+       "top_cues": {
+        "toward_invalid": [
+         [
+          "word__mandatory",
+          1.126
+         ],
+         [
+          "word__mandatory question:",
+          1.041
+         ],
+         [
+          "word__topology-uuid",
+          1.025
+         ],
+         [
+          "word__set tapi-common:context",
+          0.936
+         ],
+         [
+          "word__set",
+          0.921
+         ],
+         [
+          "word__- set",
+          0.921
+         ],
+         [
+          "word__network-resource-type",
+          0.807
+         ],
+         [
+          "word__true",
+          0.665
+         ],
+         [
+          "word__true schema",
+          0.649
+         ],
+         [
+          "word__path-service-end-point",
+          0.638
+         ],
+         [
+          "word__connectivity-service-uuid",
+          0.602
+         ],
+         [
+          "word__false",
+          0.6
+         ],
+         [
+          "word__link-uuid",
+          0.549
+         ],
+         [
+          "word__false schema",
+          0.501
+         ],
+         [
+          "word__tapi-common:context",
+          0.484
+         ],
+         [
+          "word__network-resource-type schema",
+          0.482
+         ],
+         [
+          "word__string mandatory",
+          0.448
+         ],
+         [
+          "word__resourcetype",
+          0.442
+         ],
+         [
+          "word__tapi-topology:uuid to",
+          0.412
+         ],
+         [
+          "word__tapi-topology:uuid",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology-context tapi-topology:topology",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology-context",
+          0.412
+         ],
+         [
+          "word__tapi-topology:topology",
+          0.412
+         ],
+         [
+          "word__tapi-common:context tapi-topology:topology-context",
+          0.412
+         ],
+         [
+          "word__org-openroadm-network-resource:network-resource-tp mandatory",
+          0.404
+         ]
+        ],
+        "toward_valid": [
+         [
+          "word__- delete",
+          -1.591
+         ],
+         [
+          "word__delete",
+          -1.591
+         ],
+         [
+          "word__delete tapi-common:context",
+          -1.552
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\"",
+          -1.137
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_time_slot\" schema",
+          -1.137
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_time_slot\"",
+          -1.137
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.024
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_frequency_spectrum\" schema",
+          -1.024
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_frequency_spectrum\"",
+          -1.024
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.962
+         ],
+         [
+          "word__\"tapi-path-computation:partition_type_label_vlan_id\" schema",
+          -0.962
+         ],
+         [
+          "word__partition-type \"tapi-path-computation:partition_type_label_vlan_id\"",
+          -0.962
+         ],
+         [
+          "word__subroute_id",
+          -0.92
+         ],
+         [
+          "word__string question:",
+          -0.812
+         ],
+         [
+          "word__topology-uuid schema",
+          -0.767
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\"",
+          -0.713
+         ],
+         [
+          "word__\"org-openroadm-network-resource:network-resource-link\" schema",
+          -0.713
+         ],
+         [
+          "word__network-resource-type \"org-openroadm-network-resource:network-resource-link\"",
+          -0.713
+         ],
+         [
+          "word__name",
+          -0.684
+         ],
+         [
+          "word__value",
+          -0.665
+         ],
+         [
+          "word__type string",
+          -0.653
+         ],
+         [
+          "word__partition-type schema",
+          -0.597
+         ],
+         [
+          "word__subroute_id schema",
+          -0.54
+         ],
+         [
+          "word__decimal64 question:",
+          -0.511
+         ],
+         [
+          "word__subroute_id type",
+          -0.46
+         ]
+        ]
+       }
+      },
+      "fit_seconds": 11.88,
+      "dev_select": {
+       "n": 484,
+       "accuracy": 0.5909090909090909,
+       "macro_f1": 0.5668805929675496,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.18181818181818188,
+       "ece": 0.07131640838957655,
+       "auroc": 0.692746397104023
+      },
+      "dev_calib": {
+       "n": 220,
+       "accuracy": 0.5136363636363637,
+       "macro_f1": 0.5133850129198967,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.027272727272727337,
+       "ece": 0.1392646433272005,
+       "auroc": 0.596198347107438
+      },
+      "test": {
+       "n": 400,
+       "accuracy": 0.63,
+       "macro_f1": 0.6020542604393536,
+       "majority_accuracy": 0.5,
+       "baseline_adjusted": 0.26,
+       "ece": 0.07533100327153879,
+       "auroc": 0.6738625,
+       "accuracy_ci95": {
+        "ci_low": 0.58,
+        "ci_high": 0.675,
+        "n_boot": 1000
+       },
+       "macro_f1_ci95": {
+        "ci_low": 0.5499444333234395,
+        "ci_high": 0.6484991840159628,
+        "n_boot": 1000
+       },
+       "coverage_accuracy": [
+        {
+         "coverage": 0.1,
+         "n": 40,
+         "accuracy": 0.825
+        },
+        {
+         "coverage": 0.2,
+         "n": 80,
+         "accuracy": 0.775
+        },
+        {
+         "coverage": 0.3,
+         "n": 120,
+         "accuracy": 0.7166666666666667
+        },
+        {
+         "coverage": 0.4,
+         "n": 160,
+         "accuracy": 0.65
+        },
+        {
+         "coverage": 0.5,
+         "n": 200,
+         "accuracy": 0.67
+        },
+        {
+         "coverage": 0.6,
+         "n": 240,
+         "accuracy": 0.65
+        },
+        {
+         "coverage": 0.7,
+         "n": 280,
+         "accuracy": 0.65
+        },
+        {
+         "coverage": 0.8,
+         "n": 320,
+         "accuracy": 0.65
+        },
+        {
+         "coverage": 0.9,
+         "n": 360,
+         "accuracy": 0.6472222222222223
+        },
+        {
+         "coverage": 1.0,
+         "n": 400,
+         "accuracy": 0.63
+        }
+       ]
+      },
+      "test_breakdown": {
+       "by_constraint": {
+        "enum": {
+         "n": 45,
+         "accuracy": 1.0
+        },
+        "identity": {
+         "n": 25,
+         "accuracy": 1.0
+        },
+        "leafref": {
+         "n": 22,
+         "accuracy": 0.9545
+        },
+        "length": {
+         "n": 15,
+         "accuracy": 0.6667
+        },
+        "mandatory": {
+         "n": 37,
+         "accuracy": 0.7297
+        },
+        "none": {
+         "n": 200,
+         "accuracy": 0.365
+        },
+        "range": {
+         "n": 1,
+         "accuracy": 0.0
+        },
+        "type_mismatch": {
+         "n": 55,
+         "accuracy": 0.9273
+        }
+       },
+       "by_operator": {
+        "benign_delete": {
+         "n": 41,
+         "accuracy": 0.7805
+        },
+        "benign_set": {
+         "n": 44,
+         "accuracy": 0.2955
+        },
+        "contrast_enum": {
+         "n": 42,
+         "accuracy": 0.0
+        },
+        "contrast_mandatory_missing": {
+         "n": 17,
+         "accuracy": 0.8824
+        },
+        "contrast_range": {
+         "n": 13,
+         "accuracy": 0.3846
+        },
+        "contrast_type_mismatch": {
+         "n": 43,
+         "accuracy": 0.186
+        },
+        "enum": {
+         "n": 68,
+         "accuracy": 1.0
+        },
+        "enum+mandatory_missing": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "enum+type_mismatch": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "leafref_broken": {
+         "n": 20,
+         "accuracy": 0.95
+        },
+        "leafref_broken+enum": {
+         "n": 4,
+         "accuracy": 1.0
+        },
+        "mandatory_missing": {
+         "n": 32,
+         "accuracy": 0.6875
+        },
+        "mandatory_missing+enum": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing+range": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "mandatory_missing+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "range": {
+         "n": 14,
+         "accuracy": 0.5714
+        },
+        "range+enum": {
+         "n": 1,
+         "accuracy": 1.0
+        },
+        "range+type_mismatch": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "type_mismatch": {
+         "n": 43,
+         "accuracy": 0.907
+        },
+        "type_mismatch+enum": {
+         "n": 2,
+         "accuracy": 1.0
+        },
+        "type_mismatch+leafref_broken": {
+         "n": 2,
+         "accuracy": 1.0
+        }
+       },
+       "by_family": {
+        "openroadm:org-openroadm-common-network": {
+         "n": 16,
+         "accuracy": 0.6875
+        },
+        "openroadm:org-openroadm-device": {
+         "n": 252,
+         "accuracy": 0.6429
+        },
+        "openroadm:org-openroadm-routing-policy": {
+         "n": 36,
+         "accuracy": 0.6389
+        },
+        "tapi:tapi-photonic-media": {
+         "n": 74,
+         "accuracy": 0.5946
+        },
+        "tapi:tapi-topology": {
+         "n": 22,
+         "accuracy": 0.5455
+        }
+       }
+      },
+      "robustness_test": {
+       "n": 336,
+       "accuracy": 0.6488095238095238,
+       "macro_f1": 0.6241895734597156,
+       "majority_accuracy": 0.4851190476190476,
+       "baseline_adjusted": 0.31791907514450873,
+       "ece": 0.08820554819315346,
+       "auroc": 0.6604844143409341
+      }
+     },
+     "validator": {
+      "reference_only": true,
+      "note": "Labels are produced by yangson, so the validator is exact on this validator-labeled test set by construction. Upper reference only.",
+      "test": {
+       "accuracy": 1.0,
+       "macro_f1": 1.0
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "hf_id": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "codes": [
+  "A",
+  "B"
+ ],
+ "single_token": true,
+ "code_token_ids": [
+  362,
+  425
+ ],
+ "code_tokens": [
+  "\u0120A",
+  "\u0120B"
+ ],
+ "prompt_tokens": {
+  "T4_yang_validity": {
+   "all_folds_test": {
+    "n": 2004,
+    "mean": 371.5,
+    "p50": 339,
+    "p95": 650,
+    "max": 1504,
+    "total": 744516
+   },
+   "all_folds_robustness_test": {
+    "n": 1293,
+    "mean": 397.4,
+    "p50": 363,
+    "p95": 693,
+    "max": 1511,
+    "total": 513835
+   }
+  },
+  "T1_soft_failure": {
+   "train": {
+    "n": 1808,
+    "mean": 282.9,
+    "p50": 284,
+    "p95": 290,
+    "max": 294,
+    "total": 511469
+   },
+   "dev_select": {
+    "n": 304,
+    "mean": 283.2,
+    "p50": 283,
+    "p95": 290,
+    "max": 293,
+    "total": 86090
+   },
+   "dev_calib": {
+    "n": 304,
+    "mean": 282.7,
+    "p50": 284,
+    "p95": 289,
+    "max": 293,
+    "total": 85951
+   },
+   "test": {
+    "n": 608,
+    "mean": 282.7,
+    "p50": 283,
+    "p95": 289,
+    "max": 293,
+    "total": 171876
+   }
+  }
+ }
+}

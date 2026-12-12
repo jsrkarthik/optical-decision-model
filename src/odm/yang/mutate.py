@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from yangson import datatype as dt
 from yangson import schemanode as sn
 
-from .tree import delete_at, get, is_key, leaves, render_path, set_at, walk
+from .tree import delete_at, get, is_key, leaves, render_path, set_at, walk  # noqa: F401
 from .validate import check
 from .values import Deferred, Unsupported, ValueGen, intervals, to_raw_number
 
@@ -158,25 +158,111 @@ def op_must_violation(dm, raw, under, rng, vg, attempts: int = 30):
     return None
 
 
+def _word(rng) -> str:
+    """Random lowercase token, so no fixed literal marks a type mismatch."""
+    return "".join(rng.choice("abcdefghijklmnopqrstuvwxyz") for _ in range(rng.randint(3, 9)))
+
+
+def wrong_type_value(t, rng):
+    """A JSON value of the wrong kind for type t (RFC 7951 encoding), randomized."""
+    frac = round(rng.uniform(0.1, 999.0), rng.randint(1, 3))
+    if isinstance(t, (dt.Int64Type, dt.Uint64Type)):
+        # 64-bit integers are JSON strings; a word or a fraction is not an integer.
+        return rng.choice([_word(rng), f"{frac}", f"{rng.randint(1, 99)}.{rng.randint(1, 9)}"])
+    if isinstance(t, dt.IntegralType):
+        # Note: never booleans here (Python treats True as the integer 1).
+        return rng.choice([_word(rng), frac, f"{frac}"])
+    if isinstance(t, dt.Decimal64Type):
+        # decimal64 is a JSON string; a bare number or a word is wrong.
+        return rng.choice([frac, rng.randint(1, 9999), _word(rng)])
+    if isinstance(t, dt.BooleanType):
+        return rng.choice(["true", "false", rng.choice(["yes", "no", "on", "off"]), rng.randint(0, 9)])
+    if isinstance(t, (dt.StringType, dt.EnumerationType, dt.IdentityrefType, dt.BitsType)):
+        return rng.choice([rng.randint(0, 99999), frac, rng.choice([True, False])])
+    if isinstance(t, dt.EmptyType):
+        return rng.choice([_word(rng), rng.randint(0, 9), True])
+    return None
+
+
 def op_type_mismatch(dm, raw, under, rng, vg):
     cands = []
     for p, n, v in _editable_leaves(dm, raw, under):
         t = _base(n.type)
         if isinstance(t, dt.UnionType):
             continue
-        if isinstance(t, (dt.IntegralType, dt.Decimal64Type)):
-            bad = "not-a-number"
-        elif isinstance(t, dt.BooleanType):
-            bad = "yes"
-        elif isinstance(t, (dt.StringType, dt.EnumerationType, dt.IdentityrefType, dt.BitsType)):
-            bad = 12345
-        elif isinstance(t, dt.EmptyType):
-            bad = "x"
-        else:
-            continue
-        cands.append((p, n, bad))
+        bad = wrong_type_value(t, rng)
+        if bad is not None:
+            cands.append((p, n, bad))
     c = _pick(rng, cands)
     return Change("type_mismatch", "set", c[0], c[2], [c[1]]) if c else None
+
+
+# ---- contrast changes (valid twin of a mutation) ----------------------------
+
+def _boundary_values(t, rng):
+    """In-range boundary values, the valid counterpart of an out-of-range edit."""
+    if isinstance(t, dt.NumericType):
+        ivs = intervals(t)
+        return [to_raw_number(t, ivs[-1][-1]), to_raw_number(t, ivs[0][0])]
+    if isinstance(t, dt.StringType) and t.length is not None and not t.patterns:
+        hi = t.length.intervals[-1][-1]
+        if hi < 256:
+            return ["".join(rng.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(int(hi)))]
+    return []
+
+
+def contrast_change(dm, raw, ch, rng, vg, attempts: int = 8):
+    """A change the validator accepts that touches the same place as `ch`.
+
+    For a set: the same leaf gets a valid value (boundary value for range
+    edits, another legal enum/identity, another existing leafref target).
+    For a delete of a mandatory node: a non-mandatory sibling leaf is deleted.
+    Returns None when no valid twin exists.
+    """
+    if ch is None:
+        return None
+    if ch.kind == "delete":
+        parent_path = ch.path[:-1]
+        sibs = [(p, n) for p, n, _ in leaves(dm, raw, parent_path)
+                if len(p) == len(ch.path) and p != ch.path and not n.mandatory and not is_key(n)]
+        rng.shuffle(sibs)
+        for p, n in sibs[:attempts]:
+            twin = Change("contrast_" + ch.op, "delete", p, None, [n])
+            if check(dm, twin.apply(raw)).valid:
+                return twin
+        return None
+    leaf = ch.nodes[0]
+    t = _base(leaf.type)
+    try:
+        current = get(raw, ch.path)
+    except (KeyError, IndexError, TypeError):
+        current = None
+    cands = []
+    if ch.op == "range":
+        cands += _boundary_values(t, rng)
+    if isinstance(leaf.type, dt.LeafrefType):
+        try:
+            target = leaf._follow_leafref(leaf.type.path, leaf)
+        except Exception:
+            target = None
+        cands += sorted({json.dumps(v): v for _p, n, v in walk(dm, raw)
+                         if n is target}.values(), key=json.dumps)
+    if isinstance(t, dt.EnumerationType):
+        cands += sorted(t.enum)
+    if isinstance(t, dt.IdentityrefType):
+        cands += vg.identities(t)
+    for _ in range(attempts):
+        try:
+            cands.append(vg.value(leaf.type))
+        except (Unsupported, Deferred):
+            break
+    cands = [c for c in cands if c != current and c != ch.value]
+    rng.shuffle(cands)
+    for v in cands[: attempts * 2]:
+        twin = Change("contrast_" + ch.op, "set", ch.path, v, list(ch.nodes))
+        if check(dm, twin.apply(raw)).valid:
+            return twin
+    return None
 
 
 def apply_operator(name, dm, raw, under, rng, vg, pools):

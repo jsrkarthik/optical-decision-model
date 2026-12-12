@@ -25,7 +25,7 @@ from odm.split import split_samples, split_stats
 
 from .generate import Generator, find_foci, focus_raw_path, schema_path
 from .library import load_data_model
-from .mutate import OPERATORS, apply_operator, benign_change, collect_pools
+from .mutate import OPERATORS, apply_operator, benign_change, collect_pools, contrast_change
 from .tree import is_key, leaves, set_at
 from .validate import check
 from .values import ValueGen, intervals
@@ -98,7 +98,9 @@ def make_sample(dm, vg, base, changes, focus, check_result, idx, extra_meta=None
     sid = hashlib.sha256(f"{focus.id}|{idx}|{state}|{change_text}".encode()).hexdigest()[:16]
     meta = {"source": focus.source, "focus": focus.id, "operators": [c.op for c in changes],
             "violated_constraint": check_result.constraint, "validator_tag": check_result.tag,
-            "n_changes": len(changes), "state_chars": len(state)}
+            "n_changes": len(changes), "state_chars": len(state),
+            # machine-readable change, so later steps (robustness slice) can re-apply it
+            "changes": [{"kind": c.kind, "path": list(c.path), "value": c.value} for c in changes]}
     meta.update(extra_meta or {})
     return Sample(id=sid, task="T4_yang_validity", group_id=f"{focus.source}:{focus.family}",
                   state_text=state_text, question=QUESTION, options=OPTIONS, answer_idx=label,
@@ -153,6 +155,15 @@ def build_for_focus(dm, focus, seed, bases_per_focus, pools, time_limit_s=60.0):
             singles.append(ch)
             s, _ = make_sample(dm, vg, base, [ch], focus, r, f"{b}:{k}")
             out.append((s, base, [ch])); k += 1
+            # Valid twin on the same leaf (or a sibling for deletes), so the change
+            # path and schema excerpt do not reveal the label; only the value does.
+            if not r.valid:
+                twin = contrast_change(dm, base, ch, rng, vg)
+                if twin is None:
+                    stats[f"contrast_na:{op}"] += 1
+                else:
+                    ts, _ = make_sample(dm, vg, base, [twin], focus, check(dm, twin.apply(base)), f"{b}:{k}")
+                    out.append((ts, base, [twin])); k += 1
         # one paired mutation per base
         if len(singles) >= 2:
             a, c2 = rng.sample(singles, 2)

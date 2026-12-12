@@ -74,6 +74,37 @@ class ComputeStack(Stack):
         CfnOutput(self, "RepositoryUri", value=self.repo.repository_uri)
         CfnOutput(self, "SageMakerRoleArn", value=self.role.role_arn)
 
+        # Service role for Bedrock batch inference (LLM baselines, task 6.3).
+        # Only this account's Bedrock may assume it; S3 access limited to bedrock/.
+        self.bedrock_batch_role = iam.Role(
+            self,
+            "BedrockBatch",
+            assumed_by=iam.ServicePrincipal(
+                "bedrock.amazonaws.com",
+                conditions={"StringEquals": {"aws:SourceAccount": self.account}},
+            ),
+            description="ODM Bedrock batch inference jobs",
+        )
+        bucket.grant_read_write(self.bedrock_batch_role, "bedrock/*")
+        self.bedrock_batch_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["s3:ListBucket"],
+                resources=[bucket.bucket_arn],
+                conditions={"StringLike": {"s3:prefix": ["bedrock/*"]}},
+            )
+        )
+        self.bedrock_batch_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["bedrock:InvokeModel"],
+                resources=[
+                    "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-5-5*",
+                    f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/us.anthropic.claude-sonnet-5-5*",
+                    "arn:aws:bedrock:*::foundation-model/qwen.qwen3-32b*",
+                ],
+            )
+        )
+        CfnOutput(self, "BedrockBatchRoleArn", value=self.bedrock_batch_role.role_arn)
+
 
 class CostStack(Stack):
     def __init__(self, scope: Construct, cid: str, *, alert_email: str, **kw) -> None:

@@ -1,11 +1,15 @@
-# Binary-first recipe (v2). backbone.hf_id MUST be set after a license check;
-# the loader rejects the placeholder on purpose.
+# Binary-first recipe (v2).
+# Backbone license checked: Qwen/Qwen3-1.7B is Apache-2.0 per its Hugging Face
+# repository metadata (not gated). Revision pinned so the weights cannot change.
+# T2_qot is omitted: the HHI QoT data is not available (task 4.1 fallback = T1).
 name: odm-v1
 seed_list: [11, 22, 33]
 backbone:
-  hf_id: <set-after-license-check>
+  hf_id: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  license: apache-2.0
   dtype: bfloat16
-tasks: [T4_yang_validity, T2_qot, T1_soft_failure]
+tasks: [T4_yang_validity, T1_soft_failure]
 render:
   summarizer_version: v1
   answer_codes: {binary: [A, B]}

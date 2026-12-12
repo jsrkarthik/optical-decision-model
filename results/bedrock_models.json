@@ -1,0 +1,44 @@
+{
+ "region": "us-east-1",
+ "models": {
+  "large": [
+   {
+    "modelId": "anthropic.claude-sonnet-5-5",
+    "modelName": "Claude Sonnet 5.5",
+    "provider": "Anthropic",
+    "inferenceTypes": [
+     "INFERENCE_PROFILE"
+    ],
+    "lifecycle": "ACTIVE",
+    "availability": {
+     "agreementAvailability": "NOT_AVAILABLE",
+     "authorizationStatus": "AUTHORIZED",
+     "entitlementAvailability": "AVAILABLE",
+     "regionAvailability": "AVAILABLE"
+    }
+   }
+  ],
+  "mid": [
+   {
+    "modelId": "qwen.qwen3-32b-v1:0",
+    "modelName": "Qwen3 32B (dense)",
+    "provider": "Qwen",
+    "inferenceTypes": [
+     "ON_DEMAND"
+    ],
+    "lifecycle": "ACTIVE",
+    "availability": {
+     "agreementAvailability": "AVAILABLE",
+     "authorizationStatus": "AUTHORIZED",
+     "entitlementAvailability": "AVAILABLE",
+     "regionAvailability": "AVAILABLE"
+    }
+   }
+  ],
+  "extra_large_same_family": "NOT FOUND in this region"
+ },
+ "inference_profiles": [
+  "global.anthropic.claude-sonnet-5-5",
+  "us.anthropic.claude-sonnet-5-5"
+ ]
+}

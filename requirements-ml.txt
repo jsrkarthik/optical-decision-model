@@ -1,10 +1,14 @@
 -r requirements.txt
+# Benchmarks
+yangson==1.5.7
+rstr==3.2.2
+# Classical baselines
 numpy==1.26.4
 scikit-learn==1.5.2
 xgboost==2.1.1
+# Backbone (Qwen3 needs transformers >= 4.51)
 torch==2.4.1
-transformers==4.44.2
-peft==0.12.0
-pyang==2.6.0
-yangson==1.5.7
+transformers==4.57.1
+peft==0.17.1
+# AWS
 boto3==1.35.36

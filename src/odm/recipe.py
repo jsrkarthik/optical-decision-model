@@ -18,6 +18,8 @@ class RecipeError(ValueError):
 @dataclass(frozen=True)
 class Backbone:
     hf_id: str
+    revision: str = ""      # pinned commit of the model repository
+    license: str = ""       # license recorded after the check
     dtype: str = "bfloat16"
 
 

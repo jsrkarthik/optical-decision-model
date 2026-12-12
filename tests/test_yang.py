@@ -20,7 +20,8 @@ FIXTURE = Path(__file__).parent / "fixtures" / "yang"
 
 BASE = {"odm-test:net": {
     "port": [{"name": "p1", "speed": 100, "admin": "up", "kind": "odm-test:fiber",
-              "mtu": 1500, "description": "uplink", "enabled": True}],
+              "mtu": 1500, "description": "uplink", "enabled": True},
+             {"name": "p2", "speed": 10}],
     "link": [{"id": 1, "a-port": "p1", "min-speed": 10, "mode": "fast"}],
 }}
 UNDER = ("odm-test:net",)
@@ -69,8 +70,39 @@ EXPECTED = {
     "mandatory_missing": {"mandatory"},
     "leafref_broken": {"leafref"},
     "must_violation": {"must"},
-    "type_mismatch": {"type_mismatch"},
+    "type_mismatch": {"type_mismatch", "type"},
 }
+
+
+def test_type_mismatch_values_vary(dm, pools):
+    vals = set()
+    for seed in range(30):
+        rng = random.Random(seed)
+        ch = apply_operator("type_mismatch", dm, BASE, UNDER, rng, ValueGen(dm, rng), pools)
+        vals.add(repr(ch.value))
+    assert len(vals) >= 15, vals  # no fixed literal identifies the class
+
+
+@pytest.mark.parametrize("op", ["range", "enum", "mandatory_missing", "leafref_broken",
+                                "must_violation", "type_mismatch"])
+def test_contrast_is_valid_twin(dm, pools, op):
+    from odm.yang.mutate import contrast_change
+    made = 0
+    for seed in range(10):
+        rng = random.Random(seed)
+        vg = ValueGen(dm, rng)
+        ch = apply_operator(op, dm, BASE, UNDER, rng, vg, pools)
+        twin = contrast_change(dm, BASE, ch, rng, vg)
+        if twin is None:
+            continue
+        made += 1
+        assert check(dm, twin.apply(BASE)).valid
+        assert twin.op == "contrast_" + op and twin.kind == ch.kind
+        if ch.kind == "set":
+            assert twin.path == ch.path and twin.value != ch.value
+        else:
+            assert twin.path[:-1] == ch.path[:-1] and twin.path != ch.path
+    assert made > 0, f"no contrast for {op} on the fixture"
 
 
 @pytest.mark.parametrize("op", OPERATORS)

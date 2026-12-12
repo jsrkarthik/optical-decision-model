@@ -61,7 +61,14 @@ def test_invalid_recipes_rejected(over):
         make(**over)
 
 
-def test_shipped_recipe_requires_backbone_choice():
+def test_shipped_recipe_loads_with_pinned_backbone():
     path = Path(__file__).resolve().parents[1] / "recipes" / "odm-v1.yaml"
+    r = load_recipe(path)
+    assert r.backbone.hf_id == "Qwen/Qwen3-1.7B"
+    assert len(r.backbone.revision) == 40 and r.backbone.license == "apache-2.0"
+    assert set(r.tasks) == {"T4_yang_validity", "T1_soft_failure"}
+
+
+def test_placeholder_backbone_rejected():
     with pytest.raises(RecipeError, match="hf_id"):
-        load_recipe(path)
+        make(backbone={"hf_id": "<set-after-license-check>"})

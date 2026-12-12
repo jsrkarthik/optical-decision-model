@@ -16,7 +16,12 @@ alert_email = app.node.try_get_context("alert_email") or os.environ.get("ODM_ALE
 
 storage = StorageStack(app, "OdmStorage", env=env)
 ComputeStack(app, "OdmCompute", bucket=storage.bucket, env=env)
-CostStack(app, "OdmCost", alert_email=alert_email or "", env=env)
+if alert_email:
+    CostStack(app, "OdmCost", alert_email=alert_email, env=env)
+else:
+    # Without an email the budget stack is left out of this synth; an already
+    # deployed OdmCost stack is not touched (deploy other stacks with --exclusively).
+    print("note: alert_email not set; OdmCost stack not synthesized")
 
 cdk.Tags.of(app).add(PROJECT_TAG_KEY, PROJECT_TAG_VALUE)
 app.synth()

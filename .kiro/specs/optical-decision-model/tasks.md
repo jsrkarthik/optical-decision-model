@@ -26,6 +26,15 @@ the user instead of guessing. Stop at 6.6.
   - [x] 3.6 Unit tests per mutation operator
   - _Requirements: 3.1-3.5_
 
+  - Protocol note (pre-registered before any language-model result): Task A uses 5-fold
+    grouped cross-validation by module family (src/odm/split.py kfold_splits). Every
+    family is the test set exactly once; dev_select and dev_calib come from the other
+    folds, filled with the smallest families first. Results are reported as the mean
+    and 95% CI across folds. LLM few-shot baselines are run once per sample, with
+    examples drawn only from that sample's training folds. Benchmark cleaned of
+    surface cues (contrast pairs, randomized type-mismatch values) before any
+    language-model run; the TF-IDF baseline is kept as a shortcut detector.
+
 - [ ] 4. Task B data (only if HHI QoT or Mendeley data is present)
   - [x] 4.1 Read DATA_STATUS.md; if HHI QoT is NEEDS_MANUAL and Mendeley is present, use Mendeley binarized (failure vs none); if neither, STOP and ask the user for files (HHI QoT missing; Mendeley used)
   - [x] 4.2 Render, split by lightpath/group, unit tests (grouped by lightpath length; data/benchmarks/t1_softfail)
@@ -53,7 +62,7 @@ the user instead of guessing. Stop at 6.6.
   - [ ] 7.4 Strength selection (dev) and temperature fit (separate dev split)
   - [ ] 7.5 Merge, export, readout-equivalence check (report max score difference)
   - [ ] 7.6 Smoke test on 200 samples with a tiny model
-  - [ ] 7.7 Train per-task models A and B, then combined model C, 3 seeds each
+  - [ ] 7.7 Train per-task models A and B, then combined model C. Task A: 5 folds x 1 seed (grouped CV by module family, see protocol note); Task B: 3 seeds on its single split
   - _Requirements: 5.1-5.4, 6.7_
 
 - [ ] 8. Orchestration

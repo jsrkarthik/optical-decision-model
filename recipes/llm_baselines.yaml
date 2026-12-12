@@ -1,0 +1,31 @@
+# LLM few-shot baselines on Amazon Bedrock (task 6.3, R4.1, R4.3).
+# Prices are per 1M tokens at the Standard tier; discounts are applied for the
+# tier actually used and both paid and Standard-equivalent costs are reported.
+region: us-east-1
+cost_cap_usd: 40          # hard stop for the whole run (estimate and running total)
+few_shot_per_class: 4     # 4 valid + 4 invalid examples, from the sample's training split only
+temperature: 0
+latency_sample: 50        # Standard-tier calls per model for latency (Flex/Batch add queueing)
+smoke_samples: 5
+models:
+  claude_sonnet_5_5:
+    role: large
+    model_id: us.anthropic.claude-sonnet-5-5
+    mode: batch
+    max_tokens: 16
+    price_input: 3.00
+    price_output: 15.00
+    price_source: "ASSUMED, not read from the pricing page; verify on aws.amazon.com/bedrock/pricing"
+    discount: 0.5          # Bedrock batch inference
+  qwen3_32b:
+    role: mid
+    model_id: qwen.qwen3-32b-v1:0
+    mode: on_demand
+    service_tier: flex     # falls back to standard if the API rejects it
+    max_tokens: 32
+    no_think: true         # Qwen3 soft switch: answer without a reasoning trace
+    price_input: 0.15
+    price_output: 0.60
+    price_source: "aws.amazon.com/bedrock/pricing (Sydney figures read; us-east-1 assumed similar)"
+    discount: 0.5          # Flex tier, only if accepted
+    concurrency: 8

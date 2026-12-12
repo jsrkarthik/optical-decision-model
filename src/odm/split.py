@@ -55,6 +55,57 @@ def assign_groups(group_sizes: Mapping[str, int], fractions: Mapping[str, float]
     return assignment
 
 
+def assign_folds(group_sizes: Mapping[str, int], k: int, seed: int = 0) -> dict[str, int]:
+    """Map group -> fold in [0, k). Largest groups first, each to the currently
+    smallest fold (ties by fold index), so fold sizes are as even as groups allow.
+    Equal-size groups are ordered by a seeded hash, so the result is deterministic."""
+    if k < 2:
+        raise ValueError("need at least 2 folds")
+    if len(group_sizes) < k:
+        raise ValueError(f"need at least {k} groups for {k} folds, got {len(group_sizes)}")
+    order = sorted(group_sizes, key=lambda g: (-group_sizes[g],
+                                               hashlib.sha256(f"{seed}:{g}".encode()).hexdigest()))
+    totals = [0] * k
+    out = {}
+    for g in order:
+        f = min(range(k), key=lambda i: (totals[i], i))
+        out[g] = f
+        totals[f] += group_sizes[g]
+    return out
+
+
+def kfold_splits(samples, k: int = 5, seed: int = 0, dev_fraction: float = 0.125) -> list[dict]:
+    """Grouped k-fold: fold i is the test split once. From the remaining groups,
+    dev_select and dev_calib each take about `dev_fraction` of samples, filled with
+    the smallest groups first (alternating), so no single large group becomes a
+    whole dev split; the rest is train. Returns one split dict per fold."""
+    sizes = Counter(s.group_id for s in samples)
+    folds = assign_folds(sizes, k, seed)
+    out = []
+    for i in range(k):
+        rest = {g: n for g, n in sizes.items() if folds[g] != i}
+        target = dev_fraction * sum(rest.values())
+        small_first = sorted(rest, key=lambda g: (rest[g], hashlib.sha256(f"{seed}:{i}:{g}".encode()).hexdigest()))
+        role, filled = {}, {"dev_calib": 0, "dev_select": 0}
+        for g in small_first:
+            if all(v >= target for v in filled.values()):
+                break
+            dev = min((d for d in filled if filled[d] < target), key=lambda d: filled[d])
+            if len(rest) - len(role) <= 1:  # keep at least one group for train
+                break
+            role[g] = dev
+            filled[dev] += rest[g]
+        split = {"train": [], "dev_select": [], "dev_calib": [], "test": []}
+        for s in samples:
+            if folds[s.group_id] == i:
+                split["test"].append(s)
+            else:
+                split[role.get(s.group_id, "train")].append(s)
+        assert_disjoint(split)
+        out.append(split)
+    return out
+
+
 def split_samples(samples, fractions: Mapping[str, float] = DEFAULT_FRACTIONS, seed: int = 0) -> dict:
     sizes = Counter(s.group_id for s in samples)
     assignment = assign_groups(sizes, fractions, seed)
