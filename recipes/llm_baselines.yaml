@@ -2,7 +2,7 @@
 # Prices are per 1M tokens at the Standard tier; discounts are applied for the
 # tier actually used and both paid and Standard-equivalent costs are reported.
 region: us-east-1
-cost_cap_usd: 40          # hard stop for the whole run (estimate and running total)
+cost_cap_usd: 100         # hard stop for the LLM baselines (projection from billed tokens and running total)
 few_shot_per_class: 4     # 4 valid + 4 invalid examples, from the sample's training split only
 temperature: 0
 latency_sample: 50        # Standard-tier calls per model for latency (Flex/Batch add queueing)

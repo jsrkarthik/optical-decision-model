@@ -514,12 +514,24 @@ def main(argv=None):
         if ok < len(rows) - 1:
             raise SystemExit(f"smoke test failed for {name}: replies not in the requested format")
 
+    # Estimated tokens of the calls already billed (smoke + an earlier 34-call latency
+    # sample), used to calibrate the chars-per-token estimate against billed tokens.
+    test_recs = [r for r in records if r["split"] == "test"]
+    est_tok = lambda rs: sum((len(SYSTEM) + len(r["prompt"])) / CHARS_PER_TOKEN for r in rs)  # noqa: E731
+    calib = json.loads((RUN_DIR / "calibration.json").read_text()) if (RUN_DIR / "calibration.json").exists() else {}
+    for name in cfg["models"]:
+        if name not in calib and name in spend.data:
+            old_lat = test_recs[1:: max(1, len(records) // cfg["latency_sample"])][: cfg["latency_sample"]]
+            calib[name] = {"est_tokens": est_tok(smoke_ids) + est_tok(old_lat),
+                           "billed_tokens": spend.data[name]["input_tokens"]}
+    (RUN_DIR / "calibration.json").write_text(json.dumps(calib, indent=1))
+
     # 2. latency sample at Standard tier (Flex and Batch add queueing delay)
-    lat_ids = [r for r in records if r["split"] == "test"][1:: max(1, len(records) // cfg["latency_sample"])]
-    lat_ids = lat_ids[: cfg["latency_sample"]]
+    stride = max(1, len(test_recs) // cfg["latency_sample"])
+    lat_ids = test_recs[1::stride][: cfg["latency_sample"]]
     for name, m in cfg["models"].items():
         path = RUN_DIR / name / "latency.json"
-        if path.exists():
+        if path.exists() and json.loads(path.read_text()).get("n", 0) >= cfg["latency_sample"]:
             continue
         secs = []
         suffix = " /no_think" if m.get("no_think") else ""
@@ -528,13 +540,47 @@ def main(argv=None):
                                             temp(cfg, m))
             spend.add(name, tier, ti, to)
             secs.append(dt)
+            calib.setdefault(name, {"est_tokens": 0.0, "billed_tokens": 0})
+            calib[name]["est_tokens"] += est_tok([r])
+            calib[name]["billed_tokens"] += ti
         spend.save()
+        (RUN_DIR / "calibration.json").write_text(json.dumps(calib, indent=1))
         s = sorted(secs)
         path.write_text(json.dumps({"n": len(s), "median_s": statistics.median(s),
                                     "p95_s": s[int(0.95 * (len(s) - 1))], "tier": "standard",
                                     "note": "sequential single requests from the development machine"},
                                    indent=1))
         log(f"latency {name}: median {statistics.median(s):.2f}s over {len(s)} calls")
+
+    # Projection from billed tokens: stop before the large jobs if it would pass the cap.
+    full_est = est_tok(records)
+    proj = {}
+    for name, m in cfg["models"].items():
+        c = calib.get(name)
+        ratio = c["billed_tokens"] / c["est_tokens"] if c and c["est_tokens"] else 1.5
+        done_path = RUN_DIR / name / "outputs.jsonl"
+        if m["mode"] == "batch" and (RUN_DIR / f"{name}_batch.json").exists():
+            remaining = 1.0  # submitted already; bill arrives on collection
+        elif done_path.exists():
+            with done_path.open(encoding="utf-8") as f:
+                remaining = 1.0 - sum(1 for _ in f) / len(records)
+        else:
+            remaining = 1.0
+        tok_in = full_est * ratio * remaining
+        tok_out = len(records) * remaining * m["max_tokens"]
+        rate = m["discount"] if m["mode"] == "batch" or m.get("service_tier") else 1.0
+        proj[name] = {"tokens_per_char_ratio": round(ratio, 3), "projected_input_tokens": int(tok_in),
+                      "projected_paid_usd": round((tok_in * m["price_input"] + tok_out * m["price_output"]) / 1e6
+                                                  * rate, 2),
+                      "note": "Qwen projection assumes Flex; if Flex is refused the cost doubles (small)"}
+    projected_total = spend.total() + sum(p["projected_paid_usd"] for p in proj.values())
+    (RUN_DIR / "projection.json").write_text(json.dumps({"spent_usd": round(spend.total(), 2), "models": proj,
+                                                         "projected_total_usd": round(projected_total, 2),
+                                                         "cap_usd": cfg["cost_cap_usd"]}, indent=1))
+    log(f"projection from billed tokens: spent ${spend.total():.2f}, projected total ${projected_total:.2f} "
+        f"(cap ${cfg['cost_cap_usd']}); " + ", ".join(f"{n} ${p['projected_paid_usd']}" for n, p in proj.items()))
+    if projected_total > cfg["cost_cap_usd"]:
+        raise SystemExit("projected cost exceeds the cap; large jobs not sent")
 
     # 3. full runs
     for name, m in cfg["models"].items():
@@ -562,4 +608,13 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BaseException as exc:  # keep the reason in the run log, then re-raise
+        import traceback
+        if not isinstance(exc, SystemExit) or exc.code not in (0, 3, None):
+            RUN_DIR.mkdir(parents=True, exist_ok=True)
+            with (RUN_DIR / "log.txt").open("a", encoding="utf-8") as f:
+                f.write(time.strftime("%H:%M:%S ") + "STOPPED: " +
+                        (str(exc) if isinstance(exc, SystemExit) else traceback.format_exc()[-1500:]) + "\n")
+        raise
